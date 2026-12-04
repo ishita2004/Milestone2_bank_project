@@ -1,0 +1,16 @@
+<section id="risks" data-transition="fade">
+<div class="head" style="margin-bottom:44px;">
+<p class="eyebrow">Known limits</p>
+<h2>What still gets through, and the next fix</h2>
+</div>
+<div class="grid3" style="gap:28px;">
+<div class="card in" style="--i:0;"><div class="ic"><x-icon name="Warning"></x-icon></div><h3>Paraphrased injections</h3><p>Non-English or base64 attacks can slip past regex rules. Next: Azure AI Content Safety Prompt Shields.</p></div>
+<div class="card in" style="--i:1;"><div class="ic"><x-icon name="Users"></x-icon></div><h3>Names and addresses</h3><p>Regex masks cards, IDs, phones and e-mail, not free-text names. Next: Azure AI Language PII detection.</p></div>
+<div class="card in" style="--i:2;"><div class="ic"><x-icon name="Book"></x-icon></div><h3>A cited answer can misread</h3><p>Seen once: “1% per annum” paraphrased loosely. Next: a semantic groundedness check.</p></div>
+<div class="card in" style="--i:3;"><div class="ic"><x-icon name="Search"></x-icon></div><h3>Cross-document questions</h3><p>A second document can score under the threshold (E1b). Multi-query retrieval is built but did not help.</p></div>
+<div class="card in" style="--i:4;"><div class="ic"><x-icon name="Database"></x-icon></div><h3>Single-replica state</h3><p>SQLite and in-memory rate limits. Next: managed databases, Redis or API Management quotas.</p></div>
+<div class="card in" style="--i:5;"><div class="ic"><x-icon name="Key"></x-icon></div><h3>Secrets in a .env file</h3><p>Fine locally, not in production. Next: Key Vault with managed identity.</p></div>
+</div>
+<p class="pg">16</p>
+<aside>These are the honest answers to the viva questions on residual risk, taken from docs/06-governance.md. Viva answer, what PII could still reach the logs: personal names and postal addresses typed in free text, account numbers (11-digit account numbers are deliberately not masked so customers can refer to their own accounts), and anything inside an uploaded document. Detection: scan audit.jsonl and container logs periodically with the same regexes plus an NER model, and alert on hits.</aside>
+</section>

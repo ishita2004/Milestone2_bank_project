@@ -1,0 +1,20 @@
+<section id="events" data-transition="fade">
+<div class="head" style="margin-bottom:40px;">
+<p class="eyebrow">Event flow</p>
+<h2>Transfers commit first; notifications follow</h2>
+</div>
+<div class="row" style="gap:56px; align-items:flex-start;">
+<div class="col" style="width:820px; gap:14px;">
+<div class="step in" style="--i:0;"><p class="n">1 · transaction-service</p><p>POST /transactions/transfer with a requestId (the transfers primary key)</p></div>
+<div class="step in" style="--i:1;"><p class="n">2 · account-service</p><p>Debit and credit in one BEGIN IMMEDIATE transaction, idempotent by op_id</p></div>
+<div class="step in" style="--i:2;"><p class="n">3 · transactional outbox</p><p>Ledger rows and the transfer.completed event are saved together, then the API returns</p></div>
+<div class="step in" style="--i:3;"><p class="n">4 · RabbitMQ → notification-service</p><p>Durable queue, dead-letter queue, stored once per (event_id, user_id)</p></div>
+</div>
+<div class="col grow in" style="--i:4; gap:0;">
+<div class="shot" style="width:760px; height:475px;"><img src="/_blob/f608871e1d6fee56983ed61850fa7d8b" alt="Receiving customer's notifications page showing the incoming transfer and login events" style="width:760px; height:475px;"></div>
+<p class="cap">Receiver’s notifications, written from the event</p>
+</div>
+</div>
+<p class="pg">5</p>
+<aside>Viva answer, what happens if notification-service is down: the transfer still completes, because the API never waits for it. The event sits in the outbox table and then in the durable RabbitMQ queue, and is delivered when the service comes back. A message that fails processing goes to the dead-letter queue instead of being lost or retried forever, and the UNIQUE constraint means a redelivered event is not recorded twice. The correlation ID from the original HTTP request travels inside the event, so one ID can be followed through gateway, transaction, account and notification logs.</aside>
+</section>

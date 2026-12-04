@@ -1,0 +1,21 @@
+<section id="deploy" data-transition="fade">
+<div class="head" style="margin-bottom:40px;">
+<p class="eyebrow">Deployment</p>
+<h2>One command brings up all ten containers, healthy</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="col" style="width:760px; gap:22px;">
+<div class="card in" style="--i:0; background:#0F1A3A; border:1px solid #0F1A3A; padding:28px 32px;"><p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:28px; color:#FFFFFF;">docker compose up --build -d --wait</p></div>
+<div class="row in" style="--i:1; gap:14px; align-items:flex-start;"><x-icon name="Check" style="width:32px; height:32px; color:#067647;"></x-icon><p>One Dockerfile per service; health checks and start-up order in Compose</p></div>
+<div class="row in" style="--i:2; gap:14px; align-items:flex-start;"><x-icon name="Check" style="width:32px; height:32px; color:#067647;"></x-icon><p>All settings from environment variables; .env.example has placeholders only</p></div>
+<div class="row in" style="--i:3; gap:14px; align-items:flex-start;"><x-icon name="Check" style="width:32px; height:32px; color:#067647;"></x-icon><p>README: Azure setup, start, seed, smoke tests</p></div>
+<div class="row in" style="--i:4; gap:14px; align-items:flex-start;"><x-icon name="Check" style="width:32px; height:32px; color:#067647;"></x-icon><p>Postman collection: 55 requests, core + AI + guardrails</p></div>
+</div>
+<div class="col grow in" style="--i:5; gap:0;">
+<div class="shot" style="width:840px; height:525px;"><img src="/_blob/c4d534e27943ea8eb13015389a4aea27" alt="System health page in the admin console showing all seven services ok and the final AI configuration" style="width:840px; height:525px;"></div>
+<p class="cap">Admin system-health page: every service reports ok</p>
+</div>
+</div>
+<p class="pg">14</p>
+<aside>The ten containers are the eight services plus RabbitMQ and Qdrant. Compose refuses to start without JWT_SECRET, INTERNAL_SERVICE_KEY and ADMIN_PASSWORD, so a half-configured system never comes up silently. The clean-clone test: clone the repository into an empty folder, copy in .env, run the one command, seed the documents with scripts/seed_documents.py, then scripts/smoke_test.py passes 49 of 49. The screenshot is the admin console’s health page, which reads the gateway’s /health/services endpoint and the AI service’s live configuration.</aside>
+</section>

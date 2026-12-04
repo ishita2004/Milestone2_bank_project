@@ -1,0 +1,24 @@
+<section id="llm" data-transition="fade">
+<div class="head" style="margin-bottom:44px;">
+<p class="eyebrow">5.2 · LLM fundamentals</p>
+<h2>Token logs set the cost, and they changed three decisions</h2>
+</div>
+<div class="row" style="gap:64px; align-items:flex-start;">
+<div class="col" style="width:640px; gap:32px;">
+<div class="stat in" style="--i:0;"><p class="num" style="font-size:120px;">$0.107</p><p class="lbl">per 1,000 questions, measured on production traffic</p></div>
+<div class="row in" style="--i:1; gap:48px;">
+<div class="stat"><p class="num">1,156</p><p class="lbl">prompt tokens</p></div>
+<div class="stat"><p class="num">123</p><p class="lbl">completion</p></div>
+<div class="stat"><p class="num">6</p><p class="lbl">embedding</p></div>
+</div>
+<p class="small in" style="--i:2;">1000 × (1156 × $0.05 + 123 × $0.40 + 6 × $0.02) / 1M. Every call logs prompt, completion, reasoning and total tokens from the API’s usage field.</p>
+</div>
+<div class="col grow" style="gap:20px;">
+<div class="card in" style="--i:3;"><h3>Threshold 0.40 → 0.43</h3><p>About 90% of each prompt is retrieved context, so a stricter threshold cut prompt tokens by 9% with no accuracy loss.</p></div>
+<div class="card in" style="--i:4;"><h3>Reasoning effort stays minimal</h3><p>“Medium” spent ~1,850 hidden tokens and 25 s per answer for no reliable gain.</p></div>
+<div class="card in" style="--i:5;"><h3>Temperature cannot be set on gpt-5-nano</h3><p>The deployment rejects it, so the client drops it and reports that. Input limit: 2,000 characters / 500 tokens.</p></div>
+</div>
+</div>
+<p class="pg">11</p>
+<aside>Prices are the Azure OpenAI list prices for gpt-5-nano (0.05 and 0.40 dollars per million input and output tokens) and text-embedding-3-small (0.02). The average comes from docs/evidence/usage-production.json; including all experiment traffic it was 0.134 dollars per 1,000, because some experiments used medium reasoning. Viva answer, how the token logs changed a decision: they showed the prompt is mostly retrieved context, so the threshold and chunk size are the real cost levers, which is why the threshold was raised. Context window, tokens, hallucination and grounding are explained in docs/02-llm-fundamentals.md. Temperature, top_p and max tokens are all configurable through environment variables; gpt-5-nano is a reasoning model and refuses temperature and top_p, which the client detects and reports instead of failing.</aside>
+</section>

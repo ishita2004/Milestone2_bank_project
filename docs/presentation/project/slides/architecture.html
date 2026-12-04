@@ -1,0 +1,30 @@
+<section id="architecture" data-transition="fade">
+<div class="head" style="margin-bottom:36px;">
+<p class="eyebrow">Architecture</p>
+<h2>Eight services, each owning its data, behind one gateway</h2>
+</div>
+<div class="col" style="gap:14px;">
+<div class="row in" style="--i:0; gap:24px; align-items:center;">
+<div class="step" style="width:330px; background:#0F1A3A; border:1px solid #0F1A3A;"><p style="color:#FFFFFF; font-weight:600;">Client</p><p style="color:#A9B6DA;">Web UI · Postman</p></div>
+<x-shape kind="arrow-right" style="background:#234BD6; width:56px; height:28px;"></x-shape>
+<div class="step grow" style="background:#E8EDFF; border:1px solid #C9D4FB;"><p style="font-weight:600; color:#0F1A3A;">api-gateway <span style="color:#3D4760; font-weight:400;">· validates every JWT with auth-service · 300 req/min · correlation ID · blocks /internal</span></p></div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:14px;">
+<div class="step in" style="--i:1;"><p style="font-weight:600;">auth</p><p class="small">users · JWT · roles</p><p style="color:#234BD6;">auth.db</p></div>
+<div class="step in" style="--i:2;"><p style="font-weight:600;">customer</p><p class="small">profile · KYC</p><p style="color:#234BD6;">customer.db</p></div>
+<div class="step in" style="--i:3;"><p style="font-weight:600;">account</p><p class="small">open · balance</p><p style="color:#234BD6;">account.db</p></div>
+<div class="step in" style="--i:4;"><p style="font-weight:600;">transaction</p><p class="small">ledger · outbox</p><p style="color:#234BD6;">transaction.db</p></div>
+<div class="step in" style="--i:5;"><p style="font-weight:600;">notification</p><p class="small">event consumer</p><p style="color:#234BD6;">notification.db</p></div>
+<div class="step in" style="--i:6;"><p style="font-weight:600;">document</p><p class="small">ADMIN only</p><p style="color:#234BD6;">Azure Blob</p></div>
+<div class="step in" style="--i:7;"><p style="font-weight:600;">ai-assistant</p><p class="small">RAG · tools · guards</p><p style="color:#234BD6;">Qdrant + audit</p></div>
+</div>
+<div class="grid4 in" style="--i:8; gap:14px; margin-top:10px;">
+<div class="card" style="padding:24px;"><div class="row" style="gap:14px; align-items:center;"><x-icon name="PaperPlane" style="width:32px; height:32px; color:#234BD6;"></x-icon><h3>RabbitMQ</h3></div><p>transfer.completed and user.login events, durable queue + dead-letter</p></div>
+<div class="card" style="padding:24px;"><div class="row" style="gap:14px; align-items:center;"><x-icon name="Cloud" style="width:32px; height:32px; color:#234BD6;"></x-icon><h3>Azure Blob</h3></div><p>Container bank-policies: the only source of RAG documents</p></div>
+<div class="card" style="padding:24px;"><div class="row" style="gap:14px; align-items:center;"><x-icon name="Lightning" style="width:32px; height:32px; color:#234BD6;"></x-icon><h3>Azure OpenAI</h3></div><p>gpt-5-nano (chat) and text-embedding-3-small</p></div>
+<div class="card" style="padding:24px;"><div class="row" style="gap:14px; align-items:center;"><x-icon name="Database" style="width:32px; height:32px; color:#234BD6;"></x-icon><h3>Qdrant</h3></div><p>Local vector DB in a container, cosine, 1,536 dims</p></div>
+</div>
+</div>
+<p class="pg">3</p>
+<aside>No shared database: each service has its own SQLite file on its own Docker volume, and services talk only over REST with timeouts and structured JSON errors. account-service is the only place a balance can change; transaction-service asks it to apply an operation inside one database transaction. The gateway stores nothing. Viva answer: if two services shared one database, a schema change in one would break the other, and the services could not be deployed or scaled independently.</aside>
+</section>

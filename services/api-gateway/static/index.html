@@ -639,14 +639,15 @@ function renderAnswer(r) {
   const cls = {blocked: "blocked", refused: "blocked", filtered: "blocked", not_found: "notfound"}[r.status] || "";
   const STATUS = {answered: ["ok", "Answered from documents"], not_found: ["warn", "Not in the bank's documents"], blocked: ["bad", "Blocked by safety check"],
     refused: ["bad", "Outside what I can do"], escalated: ["warn", "Passed to a human"], filtered: ["bad", "Filtered"]};
-  const [sc, sl] = STATUS[r.status] || ["", r.status];
+  let [sc, sl] = STATUS[r.status] || ["", r.status];
+  if (r.status === "answered" && (r.tool_calls || []).length) sl = "Answered from your transactions";
   const badges = [`<span class="badge ${sc}"><span class="dot"></span>${esc(sl)}</span>`];
   if (r.confidence != null && r.status === "answered") badges.push(`<span class="badge">Confidence ${Math.round(r.confidence * 100)}%</span>`);
   const pii = g.pii_masked ? Object.entries(g.pii_masked) : [];
   if (pii.length) badges.push(`<span class="badge brand">${ic("shield")}Masked ${esc(pii.map(([k, n]) => n + " " + k.toLowerCase()).join(", "))}</span>`);
   if ((r.tool_calls || []).length) badges.push(`<span class="badge brand">Looked up your transactions</span>`);
   if (r.escalation) badges.push(`<span class="badge warn">${ic("ticket")}Ticket ${esc(r.escalation.ticket_id)}</span>`);
-  const src = (r.sources || []).map(s => `<span class="src">${ic("file")}${esc(s.document)} <em>p.${esc(s.page)}</em></span>`).join("");
+  const src = (r.sources || []).map(s => `<span class="src">${ic(s.page != null && s.page !== "" ? "file" : "db")}${esc(s.document)}${s.page != null && s.page !== "" ? ` <em>p.${esc(s.page)}</em>` : ""}</span>`).join("");
   const tech = {status: r.status, guardrail: g.outcome, masked_question: g.masked_question, grounding: g.grounding,
     tokens: u.total_tokens != null ? {prompt: u.prompt_tokens, completion: u.completion_tokens, embedding: u.embedding_tokens} : "no model call",
     latency_ms: r.latency_ms, model: r.model && r.model.deployment, prompt: r.model && r.model.prompt_template,

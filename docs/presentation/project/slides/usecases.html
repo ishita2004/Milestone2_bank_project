@@ -1,0 +1,22 @@
+<section id="usecases" class="dark" data-transition="fade">
+<div class="head" style="margin-bottom:40px;">
+<p class="eyebrow">5.1 · Introduction to generative AI</p>
+<h2>Two use cases built, three assessed</h2>
+</div>
+<div class="row" style="gap:48px; align-items:stretch;">
+<div class="col" style="width:1060px; gap:20px;">
+<div class="card in" style="--i:0; padding:26px 28px;"><div class="row" style="gap:16px; align-items:center;"><div class="ic"><x-icon name="Book"></x-icon></div><h3>Built · Policy and product Q&amp;A (RAG)</h3></div><p>Value: 24x7 answers traced to a document · Data: policies in Blob · Risk: a wrong fee or deadline</p></div>
+<div class="card in" style="--i:1; padding:26px 28px;"><div class="row" style="gap:16px; align-items:center;"><div class="ic"><x-icon name="Chart"></x-icon></div><h3>Built · Explain my recent transactions</h3></div><p>Value: fewer “unknown transaction” calls · Data: own ledger via a tool · Risk: data leakage</p></div>
+<div class="card in" style="--i:2; padding:26px 28px;"><div class="row" style="gap:16px; align-items:center;"><div class="ic"><x-icon name="Search"></x-icon></div><h3>Assessed, not built</h3></div><p>Complaint triage · agent-assist drafts with human approval · fraud-alert explanations (not advised)</p></div>
+</div>
+<div class="card grow in" style="--i:3;">
+<h3>Generative AI must not</h3>
+<p>Move money or approve transfers, loans or limits</p>
+<p>Make credit decisions or give investment advice</p>
+<p>Answer from general knowledge or guess numbers</p>
+<p>Reveal another customer’s data or its own instructions</p>
+<p>Store raw personal data in logs</p>
+</div>
+</div>
+<aside>Source: docs/01-use-cases.md. Each “must not” is enforced in code, not only in the prompt: the assistant has no write tools at all, action and advice requests are refused by the input guardrail, the similarity threshold and citation validation stop guessing, the transaction tool checks ownership, and PII is masked before the model, the logs and the audit store.</aside>
+</section>

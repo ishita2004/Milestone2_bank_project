@@ -1,0 +1,24 @@
+<section id="guardrails" data-transition="fade">
+<div class="head" style="margin-bottom:32px;">
+<p class="eyebrow">5.6 · Guardrails and governance</p>
+<h2>A card number and an injection: masked, blocked, audited</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="col" style="width:760px; gap:14px;">
+<div class="row in" style="--i:0; gap:14px; align-items:center;"><x-icon name="Lock" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>PII masking</b> before the model, logs and audit</p></div>
+<div class="row in" style="--i:1; gap:14px; align-items:center;"><x-icon name="Warning" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>Injection</b> blocked and logged; prompt-leak canary</p></div>
+<div class="row in" style="--i:2; gap:14px; align-items:center;"><x-icon name="Search" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>Scope</b>: off-topic, actions and advice refused</p></div>
+<div class="row in" style="--i:3; gap:14px; align-items:center;"><x-icon name="Book" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>Grounding</b>: no valid source, no answer</p></div>
+<div class="row in" style="--i:4; gap:14px; align-items:center;"><x-icon name="Trust" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>Content filter</b> responses handled politely</p></div>
+<div class="row in" style="--i:5; gap:14px; align-items:center;"><x-icon name="Users" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>No leakage</b>: tools scoped to the caller</p></div>
+<div class="row in" style="--i:6; gap:14px; align-items:center;"><x-icon name="Verified" style="width:32px; height:32px; color:#234BD6;"></x-icon><p style="font-size:24px;"><b>Disclaimer</b> on every answer</p></div>
+<div class="card in" style="--i:7; margin-top:10px; padding:22px 26px; gap:6px;"><h3>Governance</h3><p>Audit row per request · 10 requests/min per user · human escalation tickets · Responsible-AI note</p></div>
+</div>
+<div class="col grow in" style="--i:8; gap:0;">
+<div class="shot" style="width:800px; height:500px;"><img src="/_blob/fb848ee7f5e939cce5dcc762d879ec94" alt="AI Assistant blocking a message that contained a card number and an injection attempt; technical details show the card replaced with CARD_REDACTED and zero tokens" style="width:800px; height:500px;"></div>
+<p class="cap">Demo step 17: card stored as [CARD_REDACTED], 0 tokens spent</p>
+</div>
+</div>
+<p class="pg">13</p>
+<aside>All seven mandatory guardrails are implemented and tested: 61 unit tests including more than 40 guardrail cases, and the 7-prompt guardrail suite. In the screenshot, the card number is masked before anything else happens, the injection pattern is detected, and the request is blocked before any model call, so it costs nothing. The audit log row for that request carries timestamp, user ID, correlation ID, template version, model, token counts, sources and the guardrail outcome, with the question stored masked. Viva answer on what would still get through: a paraphrased or non-English injection, instructions hidden in base64, or an injection planted inside an uploaded document. The blast radius is limited because the model has no write tools, the transaction tool is ownership-checked in code, answers must cite retrieved chunks, and only ADMIN can add documents.</aside>
+</section>

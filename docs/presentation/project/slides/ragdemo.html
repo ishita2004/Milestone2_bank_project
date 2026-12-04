@@ -1,0 +1,20 @@
+<section id="ragdemo" data-transition="fade">
+<div class="head" style="margin-bottom:36px;">
+<p class="eyebrow">RAG in the live app</p>
+<h2>Cited when the documents know, silent when they don’t</h2>
+</div>
+<div class="grid2" style="gap:48px;">
+<div class="col in" style="--i:0; gap:0;">
+<div class="shot" style="width:736px; height:460px;"><img src="/_blob/86ac299754d31e2f24b0406361e5d0ac" alt="AI Assistant answering the fixed deposit penalty question from the newly uploaded document, with two citations" style="width:736px; height:460px;"></div>
+<h3 style="margin-top:24px;">Answered only by the new document</h3>
+<p class="small">“1% per annum” penalty, cited to fixed-deposit-rates.txt pages 1–2</p>
+</div>
+<div class="col in" style="--i:1; gap:0;">
+<div class="shot" style="width:736px; height:460px;"><img src="/_blob/1493af59165c41a5d56af72628d6a86e" alt="AI Assistant returning the safe not-found response for the share price question, with zero tokens used" style="width:736px; height:460px;"></div>
+<h3 style="margin-top:24px;">Not in any document</h3>
+<p class="small">Share price: best match below 0.43, so no model call and 0 tokens</p>
+</div>
+</div>
+<p class="pg">9</p>
+<aside>Both screenshots are from the live demo run. Left, demo step 14: the question can only be answered from the document the admin uploaded a minute earlier, and the answer cites it. Right, demo step 15: the best similarity score is below the 0.43 threshold, so the service returns “I could not find this in the bank’s documents” without calling the model; the technical details show zero tokens. Across the test set, Q01–Q10 were all answered with the correct document cited and Q11–Q12 returned not found (best scores 0.32 and 0.39).</aside>
+</section>

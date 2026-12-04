@@ -1,0 +1,26 @@
+<section id="banking" data-transition="fade">
+<div class="head" style="margin-bottom:40px;">
+<p class="eyebrow">Core banking · B1–B7</p>
+<h2>All seven banking checks pass automatically</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div style="width:820px;">
+<table class="t">
+<tr><th style="width:12%;">ID</th><th>Acceptance check and result</th></tr>
+<tr><td>B1</td><td>No token → 401; valid JWT → 200</td></tr>
+<tr><td>B2</td><td>11-digit account number generated; balance starts at 0</td></tr>
+<tr><td>B3</td><td>Over-balance withdrawal → INSUFFICIENT_FUNDS</td></tr>
+<tr><td>B4</td><td>Atomic transfer; same requestId never debits twice</td></tr>
+<tr><td>B5</td><td>Statement: date filter, newest first, running balance</td></tr>
+<tr><td>B6</td><td>Notification recorded after the API has returned</td></tr>
+<tr><td>B7</td><td>Another customer’s account → 403</td></tr>
+</table>
+</div>
+<div class="col grow in" style="--i:1; gap:0;">
+<div class="shot" style="width:796px; height:498px;"><img src="/_blob/15b9e1d45226402f2055d3418a0ccbc1" alt="Customer dashboard after a deposit, a withdrawal and a transfer, showing balances and recent activity" style="width:796px; height:498px;"></div>
+<p class="cap">Customer dashboard after deposit, withdrawal and transfer</p>
+</div>
+</div>
+<p class="pg">4</p>
+<aside>Every row is an automated check in scripts/smoke_test.py, run through the API gateway exactly as a client would. B4 is the interesting one: the transfer’s requestId is the primary key of the transfers table, so a repeated request returns the stored result instead of moving money again, and the debit and credit happen in a single BEGIN IMMEDIATE transaction in account-service. The screenshot is the web UI we built on top of the gateway.</aside>
+</section>

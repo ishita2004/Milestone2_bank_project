@@ -19,3 +19,6 @@ venv/
 *.db
 *.jsonl
 !eval/**/*.jsonl
+
+# headless browser profiles from screenshot capture
+chrome-profile*/

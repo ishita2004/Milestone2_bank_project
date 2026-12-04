@@ -1,0 +1,21 @@
+<section id="tools" data-transition="fade">
+<div class="head" style="margin-bottom:32px;">
+<p class="eyebrow">5.3 · Function calling</p>
+<h2>The model asks; our code decides what it gets</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="col" style="width:760px; gap:14px;">
+<div class="step in" style="--i:0;"><p class="n">1 · Model requests</p><p>get_recent_transactions(account_id, limit=3)</p></div>
+<div class="step in" style="--i:1;"><p class="n">2 · Service validates</p><p>Account must belong to the caller’s JWT, else 403 and an audit entry</p></div>
+<div class="step in" style="--i:2;"><p class="n">3 · Service executes</p><p>Calls transaction-service with the caller’s own token, which checks ownership again</p></div>
+<div class="step in" style="--i:3;"><p class="n">4 · Model explains</p><p>Plain-language summary of only those rows, counterparties cut to last 4 digits</p></div>
+</div>
+<div class="col grow in" style="--i:5; gap:0;">
+<div class="shot" style="width:776px; height:485px;"><img src="/_blob/61c1db1187a93c216508c3338818b4f9" alt="AI Assistant explaining the last three transactions, with technical details showing the get_recent_transactions tool call and ownership_validated true" style="width:776px; height:485px;"></div>
+<p class="cap">Tool call logged with ownership_validated: true</p>
+<p style="margin-top:20px; color:#0F1A3A;"><b>Safer than pasting data into the prompt:</b> the model only ever holds what it was allowed to fetch.</p>
+</div>
+</div>
+<p class="pg">10</p>
+<aside>Viva answer: if we put a customer’s transactions straight into the prompt, the application would have to decide in advance what to load, and any bug in that code would hand data to the model. With function calling the model can only request one narrow, read-only tool; our code validates that the account belongs to the authenticated user before executing, and transaction-service checks ownership a second time. There are no write tools, so even a successful injection cannot move money. Demo step 16 shows this: the tool call, its arguments, ownership_validated true and three rows returned.</aside>
+</section>

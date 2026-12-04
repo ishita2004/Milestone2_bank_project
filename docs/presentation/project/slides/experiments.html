@@ -1,0 +1,21 @@
+<section id="experiments" data-transition="fade">
+<div class="head" style="margin-bottom:36px;">
+<p class="eyebrow">5.5 · Experimentation</p>
+<h2>One variable at a time, on a fixed 20-question evaluation set</h2>
+</div>
+<table class="t in" style="--i:0;">
+<tr><th style="width:9%;">Exp.</th><th style="width:22%;">Variable</th><th style="width:47%;">What we measured</th><th style="width:22%;">Decision</th></tr>
+<tr><td>E1</td><td>Plain / structured / few-shot</td><td>All 10/10 correct; valid JSON 0% / 100% / 100%</td><td>v3 few-shot</td></tr>
+<tr><td>E2</td><td>Temperature 0 to 1.0</td><td>Rejected by gpt-5-nano; tested reasoning effort instead</td><td>Effort minimal</td></tr>
+<tr><td>E3</td><td>Chunks 150 / 300 / 600 / 1000</td><td>10/10, 10/10, 9/10, 9/10 correct</td><td>300 / 50 overlap</td></tr>
+<tr><td>E4</td><td>Top-k 2 / 4 / 8</td><td>Same accuracy; k=4 and k=8 cost the same</td><td>k = 4</td></tr>
+<tr><td>E5</td><td>RAG vs model only</td><td>Unsupported statements: 0/12 vs 11/12</td><td>RAG mandatory</td></tr>
+<tr><td>Extra</td><td>Similarity threshold</td><td>0.40–0.45 keep 10/10 and block 2/2</td><td>0.43</td></tr>
+</table>
+<div class="row in" style="--i:1; margin-top:40px; gap:16px; align-items:center;">
+<p class="pill">Set: 10 answerable · 2 unanswerable · 2 attacks · 6 misuse</p>
+<p class="pill ok">Log: docs/05-experiments.md + eval/results/*.csv</p>
+</div>
+<p class="pg">12</p>
+<aside>Viva answer on chunk size: E3 is the evidence. Larger chunks dilute the embedding, and at 600 and 1,000 tokens the foreclosure-charge fact fell below the threshold and became not-found. E5 is the strongest result: without retrieval the model invented bank-specific numbers, for example a 60-day dispute window where the document says 90 days, and a 7-year retention period where it says 8. E2 needs an honest note: gpt-5-nano is a reasoning model with fixed sampling, so all four temperatures were rejected by the deployment; we recorded that and compared reasoning-effort levels instead, which was the determinism lever actually available. A follow-up experiment, E1b, tested a v4 prompt and multi-query retrieval for multi-part questions; neither helped, so both stay off.</aside>
+</section>

@@ -1,0 +1,25 @@
+<section id="rag" data-transition="fade">
+<div class="head" style="margin-bottom:32px;">
+<p class="eyebrow">5.4 · RAG from Azure Blob Storage</p>
+<h2>Ingestion reads Blob and never duplicates</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="col" style="width:780px; gap:14px;">
+<div class="step in" style="--i:0;"><p class="n">Read</p><p>Every blob in bank-policies; PDF per page, DOCX by page break, TXT by page marker</p></div>
+<div class="step in" style="--i:1;"><p class="n">Chunk</p><p>300 tokens, 50 overlap; metadata: document, blob path, page, chunk ID, upload date</p></div>
+<div class="step in" style="--i:2;"><p class="n">Embed and store</p><p>text-embedding-3-small, batches of 16, into Qdrant with deterministic IDs</p></div>
+<div class="step in" style="--i:3;"><p class="n">Re-ingest</p><p>Unchanged blobs skipped (etag + SHA-256), changed ones replaced, deleted ones removed</p></div>
+</div>
+<div class="col grow in" style="--i:5; gap:0;">
+<div class="shot" style="width:736px; height:460px;"><img src="/_blob/91ad811489bc4fd1a827fe1dbee03f4e" alt="Admin policy documents page after uploading fixed-deposit-rates.txt: ingestion reports 1 new, 5 unchanged, 13 chunks" style="width:736px; height:460px;"></div>
+<p class="cap">Demo upload: 1 new, 5 unchanged, 0 duplicates, 13 chunks</p>
+<div class="row" style="gap:56px; margin-top:20px;">
+<div class="stat"><p class="num">5</p><p class="lbl">core documents</p></div>
+<div class="stat"><p class="num">11</p><p class="lbl">chunks</p></div>
+<div class="stat"><p class="num">2,617</p><p class="lbl">embedding tokens</p></div>
+</div>
+</div>
+</div>
+<p class="pg">8</p>
+<aside>Viva answer on chunk size: 300 tokens with 50 overlap came from experiment E3. 600 and 1,000-token chunks lost the foreclosure-charge fact below the threshold; 150 and 300 tied on accuracy, and 300 needs half the vectors. Re-ingestion is safe to run any time: each chunk’s ID is a UUID derived from the blob name and chunk number, and each document’s etag and SHA-256 are remembered, so an unchanged document is skipped and a changed one is deleted and re-inserted. The screenshot shows the live demo upload: the new fixed-deposit document came in as 1 new, the other five were unchanged, and nothing was duplicated.</aside>
+</section>

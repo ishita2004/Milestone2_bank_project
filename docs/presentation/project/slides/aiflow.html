@@ -1,0 +1,23 @@
+<section id="aiflow" data-transition="fade">
+<div class="head" style="margin-bottom:44px;">
+<p class="eyebrow">AI request flow</p>
+<h2>Every question passes eight steps, and most attacks stop at the first</h2>
+</div>
+<div class="grid4" style="gap:24px;">
+<div class="step in" style="--i:0;"><p class="n">1 · Input guardrails</p><p>Size limit, injection, scope and action checks; card, phone, Aadhaar, e-mail masked</p></div>
+<div class="step in" style="--i:1;"><p class="n">2 · Rate limit</p><p>10 AI requests per user per minute, then 429 with Retry-After</p></div>
+<div class="step in" style="--i:2;"><p class="n">3 · Embed</p><p>The masked question with text-embedding-3-small</p></div>
+<div class="step in" style="--i:3;"><p class="n">4 · Retrieve</p><p>Qdrant top-4; below similarity 0.43 → “not found”, no model call</p></div>
+<div class="step in" style="--i:4;"><p class="n">5 · Prompt</p><p>rag_answer@v3: rules, few-shot examples, retrieved context</p></div>
+<div class="step in" style="--i:5;"><p class="n">6 · Generate</p><p>gpt-5-nano returns JSON: found, answer, sources, confidence</p></div>
+<div class="step in" style="--i:6;"><p class="n">7 · Validate</p><p>Schema check, citations must match retrieved chunks, prompt-leak canary, output masking</p></div>
+<div class="step in" style="--i:7;"><p class="n">8 · Respond and audit</p><p>Answer, sources, disclaimer; confidence under 0.5 escalates to a human</p></div>
+</div>
+<div class="row in" style="--i:8; margin-top:40px; gap:16px; align-items:center;">
+<p class="pill">Prompts are versioned YAML files in prompts/</p>
+<p class="pill">429, timeout and 5xx retried with back-off</p>
+<p class="pill">Content-filter responses become a polite refusal</p>
+</div>
+<p class="pg">7</p>
+<aside>This is the heart of the GenAI design. The order matters: guardrails run before anything touches the model, so an injection attempt costs zero tokens. The threshold check at step 4 is what makes “I could not find this” trustworthy: if nothing relevant is retrieved, the model is never asked, so it cannot guess. Step 7 is the grounding guardrail: an answer whose sources are not among the chunks we actually retrieved is rejected, so “no source means no answer”. Error handling: 429 honours Retry-After, timeouts and 5xx back off exponentially, and Azure content-filter responses are caught and turned into a safe message with audit outcome CONTENT_FILTERED.</aside>
+</section>

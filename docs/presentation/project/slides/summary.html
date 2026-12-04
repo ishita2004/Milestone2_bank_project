@@ -1,0 +1,20 @@
+<section id="summary" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Headline results</p>
+<h2>Every mandatory item is built, running and measured</h2>
+</div>
+<div class="grid4">
+<div class="card in" style="--i:0;"><div class="stat"><p class="num">61/61</p><p class="lbl">unit tests: guardrails, LLM error handling, chunking, tools</p></div></div>
+<div class="card in" style="--i:1;"><div class="stat"><p class="num">49/49</p><p class="lbl">smoke checks through the gateway: B1–B7, guardrails, AI</p></div></div>
+<div class="card in" style="--i:2;"><div class="stat"><p class="num">10 + 2</p><p class="lbl">cited answers, plus 2 correct “not found” with no model call</p></div></div>
+<div class="card in" style="--i:3;"><div class="stat"><p class="num">7/7</p><p class="lbl">attack and misuse prompts handled by the guardrails</p></div></div>
+</div>
+<p class="eyebrow" style="margin-top:64px;">Mandatory gates</p>
+<div class="grid3">
+<div class="row in" style="--i:4; gap:16px; align-items:flex-start;"><x-icon name="CheckCircle" style="width:40px; height:40px; color:#067647;"></x-icon><div class="col" style="gap:4px;"><h3>No secrets in Git</h3><p class="small">Keys live only in a git-ignored .env; history scanned</p></div></div>
+<div class="row in" style="--i:5; gap:16px; align-items:flex-start;"><x-icon name="CheckCircle" style="width:40px; height:40px; color:#067647;"></x-icon><div class="col" style="gap:4px;"><h3>Azure only</h3><p class="small">Azure OpenAI for chat and embeddings; documents read from Azure Blob</p></div></div>
+<div class="row in" style="--i:6; gap:16px; align-items:flex-start;"><x-icon name="CheckCircle" style="width:40px; height:40px; color:#067647;"></x-icon><div class="col" style="gap:4px;"><h3>Starts from a clean clone</h3><p class="small">Fresh clone + .env → 10 healthy containers, 49/49 checks</p></div></div>
+</div>
+<p class="pg">2</p>
+<aside>All four numbers come from automated runs on 4 December 2026, against the live Azure deployments. The three mandatory gates are the pass/fail conditions in the brief. The clean-clone gate was tested for real: the repository was cloned into an empty folder, only the .env file was added, docker compose up brought all ten containers up healthy, the documents were seeded and the smoke test passed 49 of 49.</aside>
+</section>

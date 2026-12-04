@@ -1,0 +1,20 @@
+<section id="demo" class="dark" data-transition="fade">
+<div class="head" style="margin-bottom:44px;">
+<p class="eyebrow">Live demo · from a clean start</p>
+<h2>Ten steps, all in the web app at localhost:8080</h2>
+</div>
+<div class="grid2" style="gap:20px 56px;">
+<div class="row in" style="--i:0; gap:20px; align-items:center;"><p class="pill">9</p><p style="color:#E6EAF5;">Compose up; every service healthy</p></div>
+<div class="row in" style="--i:5; gap:20px; align-items:center;"><p class="pill">14</p><p style="color:#E6EAF5;">Question only the new document answers</p></div>
+<div class="row in" style="--i:1; gap:20px; align-items:center;"><p class="pill">10</p><p style="color:#E6EAF5;">Register two customers, open accounts</p></div>
+<div class="row in" style="--i:6; gap:20px; align-items:center;"><p class="pill">15</p><p style="color:#E6EAF5;">Question in no document: safe “not found”</p></div>
+<div class="row in" style="--i:2; gap:20px; align-items:center;"><p class="pill">11</p><p style="color:#E6EAF5;">Deposit, transfer, both balances, notification</p></div>
+<div class="row in" style="--i:7; gap:20px; align-items:center;"><p class="pill">16</p><p style="color:#E6EAF5;">Explain my last three transactions (tool call)</p></div>
+<div class="row in" style="--i:3; gap:20px; align-items:center;"><p class="pill">12</p><p style="color:#E6EAF5;">Customer A reads B’s account: 403</p></div>
+<div class="row in" style="--i:8; gap:20px; align-items:center;"><p class="pill">17</p><p style="color:#E6EAF5;">Card number + injection: masked, blocked, audited</p></div>
+<div class="row in" style="--i:4; gap:20px; align-items:center;"><p class="pill">13</p><p style="color:#E6EAF5;">ADMIN uploads to Blob, runs ingestion</p></div>
+<div class="row in" style="--i:9; gap:20px; align-items:center;"><p class="pill">18</p><p style="color:#E6EAF5;">Token usage, experiment log, final configuration</p></div>
+</div>
+<p class="small in" style="--i:10; margin-top:56px;">Backup: python scripts/demo.py runs the same ten steps against the API · 31 screenshots in docs/evidence/screenshots</p>
+<aside>Run the demo from the browser. Before presenting: docker compose down -v, docker compose up --build -d --wait, python scripts/seed_documents.py. Step 9: Admin › System health, and the Qdrant dashboard on port 6333. Steps 10 and 11: register in the Create account tab, complete the profile, open an account, then Deposit and Transfer from the dashboard; open Notifications as the receiver. Step 12 is an API call (Postman folder “4 Access control (B7)”, request “A reads account of B -> 403”). Step 13: Admin › Policy documents, upload sample-docs/demo/fixed-deposit-rates.txt, Run ingestion. Steps 14 to 17: the AI Assistant page; open Technical details to show the tool call and the masked question. Step 18: Admin › AI usage and audit, then docs/05-experiments.md. If the network fails, scripts/demo.py and the screenshots are the fallback.</aside>
+</section>
