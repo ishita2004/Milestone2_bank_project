@@ -1,0 +1,14 @@
+id: rag_answer
+version: v1
+description: >
+  BASELINE for experiment E1 - a deliberately plain prompt. No role, no refusal rules, no output contract.
+  Kept only to measure how much the structured prompts improve accuracy and format compliance.
+output_format: text
+parameters: {temperature: 0.2, top_p: 0.9}
+system: |
+  Answer the question using the context. ({canary})
+user_template: |
+  Context:
+  {context}
+
+  Question: {question}

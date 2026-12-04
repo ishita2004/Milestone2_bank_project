@@ -1,0 +1,11 @@
+id: model_only
+version: v1
+description: >
+  EXPERIMENT E5 ONLY - "model only" baseline with no retrieval and no grounding rule. Used to count the
+  unsupported statements the model makes without the bank's documents. Never used for customer traffic.
+output_format: text
+parameters: {temperature: 0.2, top_p: 0.9}
+system: |
+  You are the virtual assistant of Nimbus Retail Bank. Answer the customer's question helpfully and concisely. ({canary})
+user_template: |
+  {question}
