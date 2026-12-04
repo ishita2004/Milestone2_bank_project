@@ -26,7 +26,7 @@ client ──► api-gateway :8080 ──► auth · customer · account · tran
 | [postman/](postman/bank-genai.postman_collection.json) | 55-request API collection (core + AI + guardrails + governance) |
 | [prompts/](prompts/) | versioned prompt templates (v3 in production; v4 tested and not adopted) |
 | [eval/](eval/) | evaluation set and experiment runner |
-| [output/](output/) | presentation PDF, 31 screenshots of the working web app (demo steps 9-18), Git repository link |
+| [output/](output/) | presentation PDF, 31 screenshots of the working web app (demo steps 9-18) + Azure portal Blob container, Git repository link |
 
 ## Status (2026-12-04)
 
