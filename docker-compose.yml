@@ -1,0 +1,181 @@
+# One command:  docker compose up --build -d
+# Only the gateway (8080), the RabbitMQ console (15672) and the Qdrant dashboard (6333) are published to the host.
+name: bank-genai
+
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+x-platform-env: &platform-env
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (copy .env.example to .env)}
+  INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:?Set INTERNAL_SERVICE_KEY in .env}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672/%2F
+
+services:
+  # ---------------------------------------------------------------- infrastructure
+  rabbitmq:
+    <<: *service
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bank}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-bank-local-only}
+    ports: ["15672:15672"]
+    volumes: ["rabbitmq_data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  qdrant:
+    <<: *service
+    image: qdrant/qdrant:v1.13.2
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # ---------------------------------------------------------------- core banking
+  auth-service:
+    <<: *service
+    build: ./services/auth-service
+    environment:
+      <<: *platform-env
+      AUTH_DB: /data/auth.db
+      JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-120}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@nimbusbank.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+    volumes: ["auth_data:/data"]
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+
+  customer-service:
+    <<: *service
+    build: ./services/customer-service
+    environment:
+      <<: *platform-env
+      CUSTOMER_DB: /data/customer.db
+    volumes: ["customer_data:/data"]
+
+  account-service:
+    <<: *service
+    build: ./services/account-service
+    environment:
+      <<: *platform-env
+      ACCOUNT_DB: /data/account.db
+      CUSTOMER_SERVICE_URL: http://customer-service:8000
+    volumes: ["account_data:/data"]
+    depends_on:
+      customer-service: {condition: service_healthy}
+
+  transaction-service:
+    <<: *service
+    build: ./services/transaction-service
+    environment:
+      <<: *platform-env
+      TRANSACTION_DB: /data/transaction.db
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+    volumes: ["transaction_data:/data"]
+    depends_on:
+      account-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  notification-service:
+    <<: *service
+    build: ./services/notification-service
+    environment:
+      <<: *platform-env
+      NOTIFICATION_DB: /data/notification.db
+    volumes: ["notification_data:/data"]
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+
+  document-service:
+    <<: *service
+    build: ./services/document-service
+    environment:
+      <<: *platform-env
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+
+  # ---------------------------------------------------------------- generative AI
+  ai-assistant-service:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/ai-assistant-service/Dockerfile
+    environment:
+      <<: *platform-env
+      AI_DB: /data/ai.db
+      AI_AUDIT_LOG: /data/audit.jsonl
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-bank_policies}
+      TRANSACTION_SERVICE_URL: http://transaction-service:8000
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2025-04-01-preview}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:-}
+      AZURE_OPENAI_EMBEDDING_ENDPOINT: ${AZURE_OPENAI_EMBEDDING_ENDPOINT:-}
+      AZURE_OPENAI_EMBEDDING_API_KEY: ${AZURE_OPENAI_EMBEDDING_API_KEY:-}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+      CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-300}
+      CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-50}
+      TOP_K: ${TOP_K:-4}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.40}
+      RAG_PROMPT_VERSION: ${RAG_PROMPT_VERSION:-v3}
+      TX_PROMPT_VERSION: ${TX_PROMPT_VERSION:-v1}
+      TEMPERATURE: ${TEMPERATURE:-0.2}
+      TOP_P: ${TOP_P:-0.9}
+      TX_TEMPERATURE: ${TX_TEMPERATURE:-0.3}
+      REASONING_EFFORT: ${REASONING_EFFORT:-minimal}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-1200}
+      MAX_INPUT_CHARS: ${MAX_INPUT_CHARS:-2000}
+      MAX_INPUT_TOKENS: ${MAX_INPUT_TOKENS:-500}
+      ESCALATION_CONFIDENCE: ${ESCALATION_CONFIDENCE:-0.5}
+      AI_RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT_PER_MINUTE:-10}
+      CHAT_INPUT_PRICE_PER_1M: ${CHAT_INPUT_PRICE_PER_1M:-0.05}
+      CHAT_OUTPUT_PRICE_PER_1M: ${CHAT_OUTPUT_PRICE_PER_1M:-0.40}
+      EMBEDDING_PRICE_PER_1M: ${EMBEDDING_PRICE_PER_1M:-0.02}
+    volumes: ["ai_data:/data"]
+    depends_on:
+      qdrant: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+
+  # ---------------------------------------------------------------- edge
+  api-gateway:
+    <<: *service
+    build: ./services/api-gateway
+    environment:
+      <<: *platform-env
+      GATEWAY_RATE_LIMIT_PER_MINUTE: ${GATEWAY_RATE_LIMIT_PER_MINUTE:-300}
+    ports: ["8080:8000"]
+    depends_on:
+      auth-service: {condition: service_healthy}
+      customer-service: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+      notification-service: {condition: service_healthy}
+      document-service: {condition: service_healthy}
+      ai-assistant-service: {condition: service_healthy}
+
+volumes:
+  rabbitmq_data:
+  qdrant_data:
+  auth_data:
+  customer_data:
+  account_data:
+  transaction_data:
+  notification_data:
+  ai_data:
