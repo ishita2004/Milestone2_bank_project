@@ -96,7 +96,7 @@ curl http://localhost:8080/health/services
 
 | URL | What |
 |---|---|
-| http://localhost:8080 | API gateway (all API calls) |
+| http://localhost:8080 | **Web UI** (log in, accounts, transfers, AI assistant, admin: documents/ingestion/audit) and API gateway |
 | http://localhost:15672 | RabbitMQ console (`RABBITMQ_USER` / `RABBITMQ_PASSWORD`) |
 | http://localhost:6333/dashboard | Qdrant dashboard (collections, points) |
 

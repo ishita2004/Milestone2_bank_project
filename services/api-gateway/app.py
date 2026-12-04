@@ -10,7 +10,7 @@ from collections import defaultdict, deque
 
 import httpx
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 from common import ApiError, correlation_id_var, error_body, log_event, setup_service
 
@@ -54,6 +54,15 @@ def rate_limited(key: str) -> int | None:
         return int(60 - (now - q[0])) + 1
     q.append(now)
     return None
+
+
+UI_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "index.html")
+
+
+@app.get("/", include_in_schema=False)
+async def web_ui():
+    """Browser UI (static page that calls this gateway's API with the user's JWT)."""
+    return FileResponse(UI_FILE, media_type="text/html")
 
 
 @app.get("/health")
