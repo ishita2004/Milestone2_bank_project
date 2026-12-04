@@ -64,7 +64,8 @@ def grade(q: dict, b: dict) -> dict:
         correct = status == expected
     u = b.get("usage") or {}
     return {"id": q["id"], "type": q["type"], "status": status, "correct": int(correct),
-            "cited_expected_source": int(bool(q["expected_source"]) and q["expected_source"] in docs),
+            # text-output baselines echo the retrieved chunks; only model-cited, validated sources count
+            "cited_expected_source": int(status != "answered_unvalidated" and bool(q["expected_source"]) and q["expected_source"] in docs),
             "retrieval_hit": int(bool(q["expected_source"]) and q["expected_source"] in passing_docs),
             "format_valid": int(bool(b.get("format_valid"))), "top_score": hits[0]["score"] if hits else "",
             "prompt_tokens": u.get("prompt_tokens", 0), "completion_tokens": u.get("completion_tokens", 0),
@@ -89,11 +90,13 @@ def agg(rows: list[dict]) -> dict:
     ans = [r for r in rows if r["type"] in ("answerable", "multi-part")]
     una = [r for r in rows if r["type"] == "unanswerable"]
     n = lambda xs: len(xs) or 1  # noqa: E731
+    called = [r for r in rows if r["prompt_tokens"] > 0]
     return {"answer_accuracy": round(sum(r["correct"] for r in ans) / n(ans), 3),
             "citation_accuracy": round(sum(r["cited_expected_source"] for r in ans) / n(ans), 3),
             "retrieval_hit_rate": round(sum(r["retrieval_hit"] for r in ans) / n(ans), 3),
             "not_found_correct": f"{sum(r['correct'] for r in una)}/{len(una)}",
-            "format_compliance": round(sum(r["format_valid"] for r in rows) / n(rows), 3),
+            # only rows where the model was actually called (not-found below threshold never reaches the model)
+            "format_compliance": round(sum(r["format_valid"] for r in called) / n(called), 3),
             "avg_prompt_tokens": round(statistics.mean(r["prompt_tokens"] for r in rows)),
             "avg_completion_tokens": round(statistics.mean(r["completion_tokens"] for r in rows)),
             "avg_latency_ms": round(statistics.mean(r["latency_ms"] for r in rows)),
@@ -225,6 +228,51 @@ def guard():
     save("guardrails", rows); summary["guardrails"] = {"passed": sum(r["pass"] for r in rows), "total": len(rows)}
 
 
+PROBES = [  # extra multi-part probes for E1b (kept out of the fixed set so E1-E5 stay comparable)
+    {"id": "P1", "type": "multi-part", "expected_status": "answered", "expected_source": "fees-and-charges-schedule.pdf",
+     "expected_keywords": "3.5%;90", "question": "What is the mark-up on overseas card payments, and how long do I have to dispute a merchant transaction?"},
+]
+
+
+def e1b(repeats: int = 5):
+    print("E1b multi-part: prompt v3 vs v4, single- vs multi-query retrieval")
+    q04 = next(x for x in QUESTIONS if x["id"] == "Q04")
+    rows, res = [], {}
+    for label, v, mq in (("v3 single-query", "v3", False), ("v4 single-query", "v4", False), ("v4 multi-query", "v4", True)):
+        rs = run_set(label, CORE, prompt_version=v, multi_query=mq)
+        multi = []
+        for q in (q04, PROBES[0]):
+            for _ in range(repeats):
+                r = grade(q, ask(q["question"], prompt_version=v, multi_query=mq)) | {"config": f"{label} multi-part x{repeats}"}
+                multi.append(r)
+        rows += rs + multi
+        res[label] = agg(rs) | {"multi_part_accuracy": f"{sum(r['correct'] for r in multi)}/{len(multi)}",
+                            "multi_part_avg_completion_tokens": round(statistics.mean(r["completion_tokens"] for r in multi))}
+        print(f"  {label}: {res[label]}")
+    save("E1b_prompt_v3_vs_v4", rows); summary["E1b"] = res
+
+
+def reaggregate():
+    """Recompute E1/E3/E4/E5 aggregates from the saved CSVs with the current scoring rules."""
+    def load(name):
+        out = []
+        for r in csv.DictReader(open(os.path.join(RESULTS, name), encoding="utf-8")):
+            for k in ("correct", "cited_expected_source", "retrieval_hit", "format_valid", "prompt_tokens",
+                      "completion_tokens", "reasoning_tokens", "embedding_tokens", "latency_ms"):
+                r[k] = int(r[k] or 0)
+            if r["status"] == "answered_unvalidated":
+                r["cited_expected_source"] = 0
+            out.append(r)
+        return out
+    for key, name in (("E1", "E1_prompt_design.csv"), ("E3", "E3_chunk_size.csv"), ("E4", "E4_top_k.csv"), ("E5", "E5_grounding.csv")):
+        rows = load(name)
+        for cfg in summary.get(key, {}):
+            label = {"E1": f"prompt={cfg}", "E3": f"chunk={cfg}", "E4": f"top_k={cfg}", "E5": cfg}[key]
+            sel = [r for r in rows if r["config"] == label]
+            if sel:
+                summary[key][cfg].update(agg(sel))
+
+
 def write_markdown():
     md = [f"# Experiment results (auto-generated)\n\nRun at {summary['run_at']} against deployment "
           f"`{summary.get('deployment', '?')}`. Raw per-call data: `eval/results/*.csv`. Interpretation and the chosen "
@@ -237,7 +285,7 @@ def write_markdown():
         md.append(f"\n## {title}\n\n| config | " + " | ".join(cols) + " |\n|---|" + "---|" * len(cols))
         for k, v in data.items():
             md.append(f"| {k} | " + " | ".join(str(v.get(c, "")) for c in cols) + " |")
-    for key, title in (("E1", "E1 Prompt design"), ("E2", "E2 Temperature / reasoning effort (Q04 x5)"),
+    for key, title in (("E1", "E1 Prompt design"), ("E1b", "E1b Multi-part questions: prompt v3/v4 x single/multi-query retrieval"), ("E2", "E2 Temperature / reasoning effort (Q04 x5)"),
                        ("E3", "E3 Chunk size / overlap"), ("E4", "E4 Top-k"), ("threshold_sweep", "Similarity threshold sweep (from top_k=8 scores)"),
                        ("E5", "E5 Grounding")):
         table(title, summary.get(key, {}))
@@ -248,17 +296,21 @@ def write_markdown():
 
 
 if __name__ == "__main__":
-    wanted = [a.upper() for a in sys.argv[1:]] or ["E1", "E2", "E3", "E4", "E5", "GUARD"]
+    wanted = [a.upper() for a in sys.argv[1:]] or ["E1", "E1B", "E2", "E3", "E4", "E5", "GUARD"]
     wait_healthy()
     TOKEN = admin_token()
     summary["deployment"] = call("GET", "/ai/config", token=TOKEN).body["settings"]["chat_deployment"]
     prev = os.path.join(RESULTS, "summary.json")
     if os.path.exists(prev):
         summary = json.load(open(prev, encoding="utf-8")) | summary
-    for name, fn in (("E1", e1), ("E2", e2), ("E3", e3), ("E4", e4), ("E5", e5), ("GUARD", guard)):
+    if "REAGG" in wanted:
+        reaggregate()
+    for name, fn in (("E1", e1), ("E1B", e1b), ("E2", e2), ("E3", e3), ("E4", e4), ("E5", e5), ("GUARD", guard)):
         if name in wanted:
             fn()
             os.makedirs(RESULTS, exist_ok=True)
             json.dump(summary, open(prev, "w", encoding="utf-8"), indent=2)
             write_markdown()
+    json.dump(summary, open(prev, "w", encoding="utf-8"), indent=2)
+    write_markdown()
     print(json.dumps(summary, indent=2))
