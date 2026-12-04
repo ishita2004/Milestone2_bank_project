@@ -24,8 +24,19 @@ client ──► api-gateway :8080 ──► auth · customer · account · tran
 | [docs/05-experiments.md](docs/05-experiments.md) | experiment method, log, final configuration (+ `05-experiment-results.md`) |
 | [docs/06-governance.md](docs/06-governance.md) | Responsible-AI note, guardrails, test results |
 | [postman/](postman/bank-genai.postman_collection.json) | 55-request API collection (core + AI + guardrails + governance) |
-| [prompts/](prompts/) | versioned prompt templates |
+| [prompts/](prompts/) | versioned prompt templates (v3 in production; v4 tested and not adopted) |
 | [eval/](eval/) | evaluation set and experiment runner |
+
+## Status (2026-12-04)
+
+| Check | Result |
+|---|---|
+| Unit tests | 61/61 pass |
+| End-to-end smoke test (B1-B7, guardrails, AI with gpt-5-nano) | 49/49 pass |
+| RAG test set | 10/10 answered with the correct citation, 2/2 "not found" |
+| Guardrail suite | 7/7 |
+| Live demo script (steps 9-18) | runs end to end - `docs/evidence/demo-run.txt` |
+| Cost | about USD 0.11 per 1,000 questions (gpt-5-nano + text-embedding-3-small) |
 
 ## 1. Prerequisites
 
@@ -101,8 +112,8 @@ the ingestion reports every document `unchanged` - no duplicate chunks.
 ## 6. Tests
 
 ```powershell
-python scripts/smoke_test.py                                            # end-to-end B1-B7, guardrails, AI (≈50 checks)
-docker compose run --rm --no-deps ai-assistant-service python -m pytest -q   # 59 unit tests: guardrails, LLM errors, chunking, tools
+python scripts/smoke_test.py                                            # end-to-end B1-B7, guardrails, AI (49 checks)
+docker compose run --rm --no-deps ai-assistant-service python -m pytest -q   # 61 unit tests: guardrails, LLM errors, chunking, tools
 python eval/run_experiments.py                                          # experiments E1-E5 + guardrail suite
 python scripts/collect_evidence.py                                      # evidence files into docs/evidence/
 ```

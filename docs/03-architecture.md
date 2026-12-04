@@ -148,7 +148,7 @@ before the new ones are written; deleted blobs are removed; point IDs are `uuid5
 3. PII masking (card with Luhn, Aadhaar, phone, e-mail, PAN) - from here on only masked text is used, logged or stored.
 4. Guardrails: injection → block; "talk to a human" → escalation ticket; other customer's data / action / investment
    advice / off-topic → refusal. Own-transaction intent → function-calling flow (5.3).
-5. Embed masked question → Qdrant top-k=4 → keep hits with cosine ≥ 0.40. **None pass → "I could not find this in
+5. Embed masked question → Qdrant top-k=4 → keep hits with cosine ≥ 0.43 (chosen from the measured score gap; optional multi-query retrieval for multi-part questions is implemented but off - E1b). **None pass → "I could not find this in
    the bank's documents", no model call.**
 6. Build messages from `prompts/rag_answer/v3.yaml` (system + 2 few-shot + context blocks `[S1] document | page`).
 7. Azure OpenAI chat with `response_format=json_object`; retries for 429/5xx/timeouts; content-filter handling.

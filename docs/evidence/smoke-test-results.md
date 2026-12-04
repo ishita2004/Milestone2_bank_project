@@ -1,6 +1,6 @@
 # Smoke test results
 
-Run: 2026-12-04 15:45:19 - 45/45 passed
+Run: 2026-12-04 16:15:43 - 49/49 passed
 
 | Check | Result |
 |---|---|
@@ -49,3 +49,7 @@ Run: 2026-12-04 15:45:19 - 45/45 passed
 | Governance: per-user AI rate limit -> 429 with Retry-After | PASS |
 | Audit log has entries with no raw card number | PASS |
 | Audit log records blocked injection | PASS |
+| AI: cited RAG answer | PASS |
+| AI: token usage returned | PASS |
+| AI: unanswerable -> not_found | PASS |
+| AI: tool call executed with ownership validation | PASS |

@@ -56,12 +56,12 @@ size and keeps worst-case prompt cost predictable.
 | `temperature` | 0.2 | 0.3 | Low randomness for factual, repeatable answers; slightly higher for natural phrasing of explanations |
 | `top_p` | 0.9 | 0.9 | Trims the long tail of unlikely tokens |
 | `max_completion_tokens` | 1,200 | 1,200 | Answers are ≤120 words (~200 tokens); headroom covers reasoning tokens |
-| `reasoning_effort` | minimal | minimal | Short extractive tasks need little reasoning; higher effort adds hidden (billed) tokens and latency - compared in E2 |
+| `reasoning_effort` | minimal | minimal | Measured in E2': `medium` used ~7x the tokens and ~10x the latency for no reliable accuracy gain |
 | `response_format` | `json_object` | `json_object` (final round) | Enables validation of the `{found, answer, sources, confidence}` contract |
 
 All are environment variables (`TEMPERATURE`, `TOP_P`, `TX_TEMPERATURE`, `MAX_OUTPUT_TOKENS`, `REASONING_EFFORT`).
 
-**Important model behaviour (found during testing).** Reasoning models such as `gpt-5-nano` only accept the default
+**Important model behaviour (confirmed in E2).** Reasoning models such as `gpt-5-nano` only accept the default
 `temperature`=1 and reject `top_p`. The client detects the `unsupported_value / unsupported_parameter` error, drops
 the parameter, remembers it for the deployment, retries, and reports it in every response
 (`model.dropped_unsupported_params`) and in `GET /ai/config`. So the configured values take effect on deployments
@@ -80,14 +80,21 @@ cost / 1,000 questions = 1000 × (avg_prompt_tokens × input_price + avg_complet
 Prices used (USD per 1M tokens, Azure OpenAI Global Standard list prices at the time of writing - verify on the
 Azure pricing page for your region): gpt-5-nano input **0.05**, output **0.40**; text-embedding-3-small **0.02**.
 
-| Measured average per question (policy Q&A, from token logs) | Tokens |
+| Measured average per question (production traffic, `docs/evidence/usage-production.json`) | Tokens |
 |---|---|
-| Prompt | see `docs/evidence/usage.json` |
-| Completion (incl. reasoning) | see `docs/evidence/usage.json` |
-| Query embedding | see `docs/evidence/usage.json` |
-| **Estimated cost per 1,000 questions** | see `docs/evidence/usage.json` → `estimated_cost_usd.per_1000_questions` |
+| Prompt (system + few-shot + retrieved context + question) | 1,156 |
+| Completion (reasoning tokens with `minimal` effort: 0) | 123 |
+| Query embedding | 6 |
+| **Estimated cost per 1,000 questions** | **USD 0.107** |
 
-Worked example with an illustrative profile of 1,100 prompt + 120 completion + 12 embedding tokens:
-1000 × (1100×0.05 + 120×0.40 + 12×0.02) / 1e6 = **USD 0.10 per 1,000 questions**. The prompt side (retrieved context)
-dominates the token count, so top-k and chunk size are the main cost levers - see E3/E4 in `docs/05-experiments.md`
-for the measured numbers behind the final configuration.
+Across all 257 calls logged during testing *including* the experiments (some with `reasoning_effort=medium`, up to
+1,850 hidden reasoning tokens per call) the average rose to 190 completion tokens and USD 0.134 per 1,000 questions -
+a direct, measured illustration of why reasoning effort is kept at `minimal`.
+
+Worked: 1000 x (1156 x 0.05 + 123 x 0.40 + 6 x 0.02) / 1e6 = **USD 0.107 per 1,000 questions**.
+
+**How the token logs changed design decisions.** (1) About 90% of every prompt is retrieved context, so the cost
+levers are the threshold and chunk size, not the question: raising the threshold from 0.40 to 0.43 cut average prompt
+tokens by 9% with no accuracy loss (E1b). (2) The reasoning-token field showed `medium` effort spending ~1,850 hidden
+tokens and 25 s per answer for no reliable accuracy gain (E2'), so effort stays `minimal`. (3) The logs showed k=4 and
+k=8 cost the same because the threshold already limits the context (E4).

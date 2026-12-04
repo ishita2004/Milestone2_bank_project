@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "collection": "bank_policies",
+  "container": "bank-policies",
+  "chunk_size_tokens": 300,
+  "chunk_overlap_tokens": 50,
+  "documents": [
+    {
+      "document": "card-dispute-procedure.txt",
+      "status": "unchanged",
+      "chunks": 2
+    },
+    {
+      "document": "fees-and-charges-schedule.pdf",
+      "status": "unchanged",
+      "chunks": 2
+    },
+    {
+      "document": "personal-loan-eligibility-policy.docx",
+      "status": "unchanged",
+      "chunks": 2
+    },
+    {
+      "document": "privacy-policy.txt",
+      "status": "unchanged",
+      "chunks": 2
+    },
+    {
+      "document": "savings-account-terms.pdf",
+      "status": "unchanged",
+      "chunks": 3
+    }
+  ],
+  "summary": {
+    "new": 0,
+    "updated": 0,
+    "unchanged": 5,
+    "removed": 0
+  },
+  "total_chunks_in_collection": 11,
+  "embedding_tokens": 0,
+  "duration_ms": 3200
+}

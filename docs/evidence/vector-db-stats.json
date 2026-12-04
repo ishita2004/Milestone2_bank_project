@@ -1,0 +1,74 @@
+{
+  "collection": "bank_policies",
+  "exists": true,
+  "points_count": 11,
+  "status": "green",
+  "vector_size": 1536,
+  "distance": "Cosine",
+  "chunks_per_document": {
+    "card-dispute-procedure.txt": 2,
+    "fees-and-charges-schedule.pdf": 2,
+    "personal-loan-eligibility-policy.docx": 2,
+    "privacy-policy.txt": 2,
+    "savings-account-terms.pdf": 3
+  },
+  "collections": [
+    "exp_chunks_600",
+    "exp_chunks_1000",
+    "bank_policies",
+    "exp_chunks_150",
+    "exp_chunks_300"
+  ],
+  "ingestion_state": [
+    {
+      "collection": "bank_policies",
+      "blob_name": "card-dispute-procedure.txt",
+      "etag": "0x8DF51F0E0D136D2",
+      "content_sha256": "0a8404723e56b4e63df5344a28a8490c638e5cf71f51d6aea7add68536d5ebb3",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "chunk_count": 2,
+      "ingested_at": "2026-12-04T10:25:14.819+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "blob_name": "fees-and-charges-schedule.pdf",
+      "etag": "0x8DF51F0E109332F",
+      "content_sha256": "9abc2752465b63b4e4698ac495ed8305459eef262b1edcc78cec1d58bf885be2",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "chunk_count": 2,
+      "ingested_at": "2026-12-04T10:25:15.137+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "blob_name": "personal-loan-eligibility-policy.docx",
+      "etag": "0x8DF51F0E141B714",
+      "content_sha256": "5075646fa0f9e205bfce7fd18dd0405f7ef33f03b7e3f2aac8352abe12ca06a5",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "chunk_count": 2,
+      "ingested_at": "2026-12-04T10:25:15.736+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "blob_name": "privacy-policy.txt",
+      "etag": "0x8DF51F0E1747517",
+      "content_sha256": "3372ef57f890e350c9525ac6518225c463aaddfd49a7c4674df691c6d0ffe209",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "chunk_count": 2,
+      "ingested_at": "2026-12-04T10:25:16.067+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "blob_name": "savings-account-terms.pdf",
+      "etag": "0x8DF51F0E1A6CC8B",
+      "content_sha256": "1c8790e5828a0228e4f3e3b65b987d0ecac653d33ee85fd6205fc5efc9ec0ae7",
+      "chunk_size": 300,
+      "chunk_overlap": 50,
+      "chunk_count": 3,
+      "ingested_at": "2026-12-04T10:25:16.357+00:00"
+    }
+  ]
+}

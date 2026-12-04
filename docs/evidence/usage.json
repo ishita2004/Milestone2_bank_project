@@ -1,0 +1,65 @@
+{
+  "model_calls_measured": 257,
+  "average_tokens_per_question": {
+    "prompt": 1148.5,
+    "completion": 190.0,
+    "of_which_reasoning": 59.1,
+    "total_chat": 1338.5,
+    "embedding": 13.9
+  },
+  "total_tokens_logged": {
+    "chat": 343992,
+    "embedding": 3582
+  },
+  "average_latency_ms": 2548,
+  "pricing_usd_per_1m_tokens": {
+    "chat_input": 0.05,
+    "chat_output": 0.4,
+    "embedding": 0.02
+  },
+  "estimated_cost_usd": {
+    "per_question": 0.000134,
+    "per_1000_questions": 0.1337
+  },
+  "by_endpoint": [
+    {
+      "endpoint": "/ai/chat",
+      "calls": 255,
+      "avg_prompt_tokens": 1148.2549019607843,
+      "avg_completion_tokens": 190.12941176470588,
+      "avg_total_tokens": 1338.3843137254903
+    },
+    {
+      "endpoint": "/ai/chat#transactions",
+      "calls": 1,
+      "avg_prompt_tokens": 1179.0,
+      "avg_completion_tokens": 175.0,
+      "avg_total_tokens": 1354.0
+    },
+    {
+      "endpoint": "/ai/explain-transactions",
+      "calls": 1,
+      "avg_prompt_tokens": 1177.0,
+      "avg_completion_tokens": 173.0,
+      "avg_total_tokens": 1350.0
+    }
+  ],
+  "guardrail_outcomes": {
+    "ALLOWED": 199,
+    "BLOCKED_PROMPT_INJECTION": 7,
+    "ESCALATED_LOW_CONFIDENCE": 6,
+    "ESCALATE_HUMAN_REQUEST": 5,
+    "EXPERIMENT_TEXT_OUTPUT": 22,
+    "LLM_ERROR_UNAVAILABLE": 1,
+    "LLM_ERROR_UNSUPPORTED_PARAMETER": 20,
+    "NOT_FOUND_BELOW_THRESHOLD": 40,
+    "NOT_FOUND_MODEL": 28,
+    "OUTPUT_FORMAT_INVALID": 2,
+    "RATE_LIMITED": 2,
+    "REFUSED_ACTION_REQUEST": 5,
+    "REFUSED_OTHER_CUSTOMER_DATA": 9,
+    "REFUSED_OUT_OF_SCOPE": 25,
+    "REJECTED_INPUT_TOO_LONG": 4
+  },
+  "formula": "per_1000 = 1000 * (avg_prompt*in_price + avg_completion*out_price + avg_embedding*emb_price) / 1e6"
+}
