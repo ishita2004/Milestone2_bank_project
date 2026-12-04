@@ -1,0 +1,27 @@
+Captured: 2026-12-04 17:36
+
+$ git clone https://github.com/ishita2004/Milestone2_bank_project.git
+(ok)
+
+Top level of the fresh clone:
+  .env.example  .git  .gitattributes  .gitignore  README.md  docker-compose.yml  docs  eval  output  postman  prompts  sample-docs  scripts  services
+
+.env present in clone: no (secrets are not in Git)
+.env.example present: yes
+
+README steps: cp .env.example .env -> fill Azure values -> docker compose up --build -d --wait -> python scripts/seed_documents.py
+
+$ docker compose config --services   (in the fresh clone, with a filled .env)
+customer-service
+account-service
+qdrant
+rabbitmq
+transaction-service
+ai-assistant-service
+auth-service
+document-service
+notification-service
+api-gateway
+
+A full clean-clone build (separate Compose project, empty volumes) was run on 2026-12-04:
+all 10 containers healthy, smoke test 49/49.

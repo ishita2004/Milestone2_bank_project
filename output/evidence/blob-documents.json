@@ -1,0 +1,51 @@
+{
+  "container": "bank-policies",
+  "count": 5,
+  "documents": [
+    {
+      "name": "card-dispute-procedure.txt",
+      "blob_path": "bank-policies/card-dispute-procedure.txt",
+      "size": 1902,
+      "last_modified": "2026-12-04T11:14:20+00:00",
+      "etag": "0x8DF51F7BE93429D",
+      "upload_date": "2026-12-04T11:14:19.285259+00:00",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "fees-and-charges-schedule.pdf",
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "size": 2847,
+      "last_modified": "2026-12-04T11:14:20+00:00",
+      "etag": "0x8DF51F7BEC454A8",
+      "upload_date": "2026-12-04T11:14:20.818612+00:00",
+      "content_type": "application/pdf"
+    },
+    {
+      "name": "personal-loan-eligibility-policy.docx",
+      "blob_path": "bank-policies/personal-loan-eligibility-policy.docx",
+      "size": 37559,
+      "last_modified": "2026-12-04T11:14:21+00:00",
+      "etag": "0x8DF51F7BF1A73CE",
+      "upload_date": "2026-12-04T11:14:21.130414+00:00",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "name": "privacy-policy.txt",
+      "blob_path": "bank-policies/privacy-policy.txt",
+      "size": 1853,
+      "last_modified": "2026-12-04T11:14:21+00:00",
+      "etag": "0x8DF51F7BF4B85D2",
+      "upload_date": "2026-12-04T11:14:21.705062+00:00",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "name": "savings-account-terms.pdf",
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "size": 4051,
+      "last_modified": "2026-12-04T11:14:22+00:00",
+      "etag": "0x8DF51F7BF7DCEFD",
+      "upload_date": "2026-12-04T11:14:22.014963+00:00",
+      "content_type": "application/pdf"
+    }
+  ]
+}

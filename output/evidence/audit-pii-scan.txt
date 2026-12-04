@@ -1,0 +1,11 @@
+Captured: 2026-12-04 17:36
+File: audit-sample.json
+
+  card numbers (13-16 digits)        found: 0
+  e-mail addresses                   found: 0
+  PAN numbers                        found: 0
+  Aadhaar (12 digits)                found: 0
+  phone numbers (+91 / 10 digits)    found: 0
+  masked values ([CARD_REDACTED] etc.)  found: 2
+
+Result: PASS - no unmasked PII in the audit sample

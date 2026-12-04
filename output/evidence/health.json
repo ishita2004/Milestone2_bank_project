@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "services": {
+    "auth": {
+      "status": "ok",
+      "service": "auth-service",
+      "database": "ok"
+    },
+    "customer": {
+      "status": "ok",
+      "service": "customer-service",
+      "database": "ok"
+    },
+    "account": {
+      "status": "ok",
+      "service": "account-service",
+      "database": "ok"
+    },
+    "transaction": {
+      "status": "ok",
+      "service": "transaction-service",
+      "database": "ok",
+      "broker_connected": true,
+      "outbox_pending": 0
+    },
+    "notification": {
+      "status": "ok",
+      "service": "notification-service",
+      "database": "ok",
+      "consumer_connected": true,
+      "processed": 30
+    },
+    "document": {
+      "status": "ok",
+      "service": "document-service",
+      "blob_configured": true,
+      "container": "bank-policies"
+    },
+    "ai": {
+      "status": "ok",
+      "service": "ai-assistant-service",
+      "vector_db": "ok",
+      "azure_openai_configured": true,
+      "embedding_configured": true,
+      "blob_configured": true,
+      "chat_deployment": "gpt-5-nano",
+      "prompt_versions": {
+        "model_only": [
+          "v1"
+        ],
+        "rag_answer": [
+          "v1",
+          "v2",
+          "v3",
+          "v4"
+        ],
+        "transaction_explainer": [
+          "v1"
+        ]
+      }
+    }
+  }
+}

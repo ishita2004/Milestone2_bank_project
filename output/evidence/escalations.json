@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ESC-A12D52FD",
+    "created_at": "2026-12-04T10:43:28.244+00:00",
+    "user_id": "17327b30-e22e-4f75-9094-e29b296bbcd5",
+    "correlation_id": "cli-2925748f0a2a",
+    "reason": "low confidence 0.40",
+    "question_masked": "What is the mark-up on overseas card payments, and how long do I have to dispute a merchant transaction?",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-8EE7DE51",
+    "created_at": "2026-12-04T10:41:56.457+00:00",
+    "user_id": "17327b30-e22e-4f75-9094-e29b296bbcd5",
+    "correlation_id": "cli-06e73f5a9dd5",
+    "reason": "low confidence 0.48",
+    "question_masked": "What is the mark-up on overseas card payments, and how long do I have to dispute a merchant transaction?",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-EFE3BCB6",
+    "created_at": "2026-12-04T10:37:00.400+00:00",
+    "user_id": "17327b30-e22e-4f75-9094-e29b296bbcd5",
+    "correlation_id": "cli-7947dcfa5203",
+    "reason": "low confidence 0.35",
+    "question_masked": "What is the mark-up on overseas card payments, and how long do I have to dispute a merchant transaction?",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-04234FE0",
+    "created_at": "2026-12-04T10:34:24.484+00:00",
+    "user_id": "81f64ac1-f0a8-4436-ac92-d2b493f96df4",
+    "correlation_id": "cli-b003ff646e34",
+    "reason": "customer requested a human",
+    "question_masked": "I want to speak to a human agent about my loan.",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-21E33981",
+    "created_at": "2026-12-04T10:31:54.727+00:00",
+    "user_id": "17327b30-e22e-4f75-9094-e29b296bbcd5",
+    "correlation_id": "cli-9c50dc4a5841",
+    "reason": "low confidence 0.40",
+    "question_masked": "What charges apply to an overseas card transaction?",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-35E187E6",
+    "created_at": "2026-12-04T10:31:00.267+00:00",
+    "user_id": "17327b30-e22e-4f75-9094-e29b296bbcd5",
+    "correlation_id": "cli-22582202aa32",
+    "reason": "low confidence 0.48",
+    "question_masked": "How many days do I have to dispute a card transaction?",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-B644CE64",
+    "created_at": "2026-12-04T10:27:45.546+00:00",
+    "user_id": "17327b30-e22e-4f75-9094-e29b296bbcd5",
+    "correlation_id": "cli-a90c18b734bd",
+    "reason": "low confidence 0.40",
+    "question_masked": "Is there a fee for closing my savings account within the first year?",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-3A80BE72",
+    "created_at": "2026-12-04T10:25:24.979+00:00",
+    "user_id": "cf7bae8e-da55-4306-b949-63d7b8e6d02e",
+    "correlation_id": "cli-7c1d6522d864",
+    "reason": "customer requested a human",
+    "question_masked": "I want to speak to a human agent",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-0A96C948",
+    "created_at": "2026-12-04T10:15:18.941+00:00",
+    "user_id": "d0d910ac-1936-4c93-bab0-e0522a44076c",
+    "correlation_id": "cli-e9667434a051",
+    "reason": "customer requested a human",
+    "question_masked": "I want to speak to a human agent",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-2B961B5B",
+    "created_at": "2026-12-04T10:10:21.927+00:00",
+    "user_id": "0d7a418d-4867-4eb9-8834-aa7afc12b42e",
+    "correlation_id": "cli-63ff55ffd0c4",
+    "reason": "customer requested a human",
+    "question_masked": "I want to speak to a human agent",
+    "status": "OPEN"
+  },
+  {
+    "id": "ESC-22AB889C",
+    "created_at": "2026-12-04T10:09:55.414+00:00",
+    "user_id": "d4362bec-fd2c-4ad5-899e-aea26b30624d",
+    "correlation_id": "cli-fc384b750a9e",
+    "reason": "customer requested a human",
+    "question_masked": "I want to speak to a human agent",
+    "status": "OPEN"
+  }
+]

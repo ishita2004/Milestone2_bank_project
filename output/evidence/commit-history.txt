@@ -1,0 +1,28 @@
+Repository: https://github.com/ishita2004/Milestone2_bank_project.git
+Captured: 2026-12-04 17:36
+
+51d5e1a 2026-12-04 Evidence: Azure portal screenshot of the bank-policies Blob container (5 documents)
+dca1fc0 2026-12-04 Presentation: presenter name on the cover
+09e56c9 2026-12-04 Evidence: fresh smoke-test run (49/49) for the submission checklist
+1f5e385 2026-12-04 Output folder: presentation PDF, UI screenshots and repository link
+63b49da 2026-12-04 D9: presentation exported to PDF (docs/presentation.pdf) with its build script
+26e4a4b 2026-12-04 D6/D9: UI screenshots for demo steps 9-18 and presentation deck source
+6ab28e6 2026-12-04 UI: redesigned web app - dashboard, statements, transfer modals, AI chat with sources, admin console
+6594e6b 2026-12-04 Gateway: browser UI at / for banking, AI assistant and admin tools
+2bac962 2026-12-04 Docs and evidence: measured costs, RAG results, experiment log, governance test results
+a12a7c7 2026-12-04 Experiments E1-E5, E1b and guardrail suite: runner fixes and measured results
+1f073bb 2026-12-04 Config: final experiment-backed defaults (threshold 0.43, prompt v3, multi-query off)
+128e682 2026-12-04 AI service: optional multi-query retrieval, threshold 0.43, embed failures return 503
+93d0e0b 2026-12-04 fix(ai): report learned unsupported parameters on every response
+670a5e5 2026-12-04 docs: README, architecture, use cases, LLM fundamentals, RAG, experiments, governance, Postman
+ec98ff0 2026-12-04 feat(eval): evaluation set and experiment runner E1-E5
+ea106d4 2026-12-04 test: smoke tests, demo script, document seeding and evidence collection
+b117abe 2026-12-04 docs: sample bank policy documents (PDF, DOCX, TXT) and generator
+f2a6483 2026-12-04 feat(deploy): docker compose with health checks and startup ordering
+f86d469 2026-12-04 feat(ai): versioned prompt templates (rag v1-v3, transaction explainer, model-only baseline)
+4c9e0f9 2026-12-04 feat(ai): Azure OpenAI client, guardrails, RAG ingestion/retrieval, tool calling, audit
+96e5478 2026-12-04 feat(core): notification consumer, Blob document service and API gateway
+bb9e698 2026-12-04 feat(core): transaction service with ledger, idempotent transfers and transactional outbox
+7ddbcb6 2026-12-04 feat(core): auth, customer and account services with atomic idempotent balance operations
+3c05116 2026-12-04 feat(platform): shared correlation-ID, JSON logging and structured error plumbing
+b92d2b5 2026-12-04 chore: repository scaffolding, secrets hygiene and env template

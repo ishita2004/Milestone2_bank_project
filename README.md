@@ -26,7 +26,7 @@ client ──► api-gateway :8080 ──► auth · customer · account · tran
 | [postman/](postman/bank-genai.postman_collection.json) | 55-request API collection (core + AI + guardrails + governance) |
 | [prompts/](prompts/) | versioned prompt templates (v3 in production; v4 tested and not adopted) |
 | [eval/](eval/) | evaluation set and experiment runner |
-| [output/](output/) | presentation PDF, 31 screenshots of the working web app (demo steps 9-18) + Azure portal Blob container, Git repository link |
+| [output/](output/SUBMISSION-CHECKLIST.md) | submission bundle: Appendix E checklist with evidence for every item, presentation PDF, screenshots, documents, Postman collection, test results |
 
 ## Status (2026-12-04)
 
@@ -156,7 +156,7 @@ prompts/             rag_answer v1-v3, transaction_explainer v1, model_only v1 (
 sample-docs/         5 core documents (PDF, DOCX, TXT) + demo/ (uploaded live)
 eval/                evaluation.csv, run_experiments.py, results/
 docs/                01-06 + evidence/ + presentation/ (slide source)
-output/              presentation.pdf, screenshots/, git-repo.txt
+output/              SUBMISSION-CHECKLIST.md, presentation.pdf, documents/, postman/, screenshots/, evidence/
 postman/             API collection
 scripts/             smoke_test, demo, seed_documents, collect_evidence, build_* generators
 ```

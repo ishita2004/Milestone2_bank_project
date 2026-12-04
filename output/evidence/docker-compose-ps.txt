@@ -1,0 +1,14 @@
+Captured: 2026-12-04 17:36
+
+$ docker compose ps
+SERVICE                STATUS                    PORTS
+account-service        Up 51 minutes (healthy)   8000/tcp
+ai-assistant-service   Up 50 minutes (healthy)   8000/tcp
+api-gateway            Up 45 minutes (healthy)   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+auth-service           Up 51 minutes (healthy)   8000/tcp
+customer-service       Up 51 minutes (healthy)   8000/tcp
+document-service       Up 51 minutes (healthy)   8000/tcp
+notification-service   Up 51 minutes (healthy)   8000/tcp
+qdrant                 Up 51 minutes (healthy)   0.0.0.0:6333->6333/tcp, [::]:6333->6333/tcp
+rabbitmq               Up 51 minutes (healthy)   0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
+transaction-service    Up 51 minutes (healthy)   8000/tcp

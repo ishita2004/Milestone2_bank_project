@@ -1,0 +1,19 @@
+Captured: 2026-12-04 17:36
+
+Chunks in collection 'bank_policies' before:      11
+Ingestion run 1: status=completed total_chunks=11 embedding_tokens=0
+Ingestion run 2: status=completed total_chunks=11 embedding_tokens=0
+Chunks after two re-runs:                    11
+
+Result: PASS - re-running ingestion adds no chunks and spends no embedding tokens
+
+Chunks per document:
+{
+  "card-dispute-procedure.txt": 2,
+  "fees-and-charges-schedule.pdf": 2,
+  "personal-loan-eligibility-policy.docx": 2,
+  "privacy-policy.txt": 2,
+  "savings-account-terms.pdf": 3
+}
+
+How: each blob's ETag and SHA-256 are stored; unchanged blobs are skipped, changed ones have their old chunks deleted first.

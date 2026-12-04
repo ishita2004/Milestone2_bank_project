@@ -1,0 +1,8 @@
+Captured: 2026-12-04 17:36
+
+AI audit rows checked: 499
+Rows without a token count: 0
+Result: PASS - every AI call has prompt/completion/total tokens recorded (0 when blocked before the model)
+
+Average tokens per question: {"prompt": 1140.9, "completion": 124.6, "of_which_reasoning": 0, "total_chat": 1265.4, "embedding": 6.6}
+Estimated cost per 1,000 questions (USD): 0.107
