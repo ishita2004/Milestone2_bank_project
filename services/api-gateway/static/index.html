@@ -4,171 +4,318 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nimbus Retail Bank</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23234bd6'/%3E%3Cpath d='M9 22V10l14 12V10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-  :root { --bg:#f5f6f8; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --brand:#1f4fd1; --ok:#127a3e; --bad:#b42318; --warn:#b54708; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; align-items:center; gap:16px; }
-  header h1 { font-size:17px; margin:0; }
-  header .who { margin-left:auto; color:var(--muted); }
-  nav { display:flex; gap:4px; padding:0 24px; background:var(--card); border-bottom:1px solid var(--line); }
-  nav button { border:0; background:none; padding:10px 14px; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; font:inherit; }
-  nav button.on { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
-  main { max-width:1100px; margin:20px auto; padding:0 24px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:16px; }
-  .card h2 { font-size:15px; margin:0 0 12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
-  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 2px; }
-  input, select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
-  textarea { min-height:64px; resize:vertical; }
-  button.btn { margin-top:10px; padding:7px 14px; border:1px solid var(--brand); background:var(--brand); color:#fff; border-radius:6px; cursor:pointer; font:inherit; }
-  button.btn.ghost { background:#fff; color:var(--brand); }
-  button.btn.danger { background:#fff; color:var(--bad); border-color:var(--bad); padding:3px 9px; margin:0; }
-  button.btn:disabled { opacity:.5; cursor:wait; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .muted { color:var(--muted); }
-  .msg { margin-top:10px; padding:8px 10px; border-radius:6px; font-size:13px; white-space:pre-wrap; display:none; }
-  .msg.ok { display:block; background:#ecfdf3; color:var(--ok); }
-  .msg.err { display:block; background:#fef3f2; color:var(--bad); }
-  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#eef2ff; color:var(--brand); }
-  .pill.bad { background:#fef3f2; color:var(--bad); } .pill.warn { background:#fffaeb; color:var(--warn); } .pill.ok { background:#ecfdf3; color:var(--ok); }
-  .chat { display:flex; flex-direction:column; gap:10px; max-height:520px; overflow:auto; padding:4px; }
-  .bubble { padding:10px 12px; border-radius:8px; max-width:85%; white-space:pre-wrap; }
-  .bubble.me { align-self:flex-end; background:var(--brand); color:#fff; }
-  .bubble.ai { align-self:flex-start; background:#f2f4f7; }
-  .bubble .meta { font-size:12px; color:var(--muted); margin-top:6px; white-space:normal; }
-  .row { display:flex; gap:8px; align-items:end; }
-  .row > * { flex:1; }
-  .hidden { display:none !important; }
-  pre { background:#f2f4f7; padding:10px; border-radius:6px; overflow:auto; font-size:12px; max-height:360px; margin:8px 0 0; }
-  #login { max-width:420px; margin:60px auto; }
+:root {
+  --bg: #f4f6fa; --panel: #ffffff; --ink: #101828; --ink-2: #344054; --muted: #667085; --faint: #98a2b3;
+  --line: #eaecf0; --line-2: #d0d5dd; --brand: #234bd6; --brand-2: #1a3aa8; --brand-soft: #eef2ff;
+  --ok: #067647; --ok-soft: #ecfdf3; --bad: #b42318; --bad-soft: #fef3f2; --warn: #b54708; --warn-soft: #fffaeb;
+  --side: #0f1a3a; --side-ink: #c7d0ea; --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 14px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+button { font: inherit; }
+svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hidden { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- auth screen ---------- */
+#auth { min-height: 100%; display: grid; grid-template-columns: 1.1fr 1fr; }
+#auth .hero { background: radial-gradient(1200px 600px at 0% 0%, #3b63ea 0%, #1a3aa8 45%, #0f1a3a 100%); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+#auth .hero h2 { font-size: 34px; line-height: 1.2; margin: 0 0 14px; font-weight: 650; letter-spacing: -.02em; max-width: 520px; }
+#auth .hero p { color: #c7d2fe; max-width: 480px; font-size: 15px; margin: 0; }
+.feat { display: grid; gap: 14px; margin-top: 36px; max-width: 460px; }
+.feat div { display: flex; gap: 12px; align-items: flex-start; color: #e0e7ff; }
+.feat svg.i { margin-top: 2px; color: #a5b4fc; }
+#auth .form-side { display: flex; align-items: center; justify-content: center; padding: 40px; }
+.auth-card { width: 100%; max-width: 380px; }
+.auth-card h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.01em; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: #eef0f4; border-radius: 10px; padding: 4px; margin: 22px 0 8px; }
+.seg button { border: 0; background: none; padding: 8px; border-radius: 8px; cursor: pointer; color: var(--muted); font-weight: 600; }
+.seg button.on { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+.logo .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; }
+.logo .mark svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#auth .hero .logo .mark { background: rgba(255,255,255,.15); }
+
+/* ---------- form controls ---------- */
+.field { margin-top: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.field .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(35,75,214,.12); }
+.amount-wrap { position: relative; }
+.amount-wrap span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.amount-wrap input { padding-left: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--brand); background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; transition: background .15s, opacity .15s; white-space: nowrap; }
+.btn:hover { background: var(--brand-2); }
+.btn.block { width: 100%; margin-top: 20px; padding: 11px; }
+.btn.secondary { background: #fff; color: var(--ink-2); border-color: var(--line-2); }
+.btn.secondary:hover { background: #f9fafb; }
+.btn.danger { background: #fff; color: var(--bad); border-color: #fda29b; }
+.btn.danger:hover { background: var(--bad-soft); }
+.btn.sm { padding: 5px 10px; font-size: 13px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn .spin { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.err-text { color: var(--bad); font-size: 13px; margin-top: 12px; min-height: 18px; }
+
+/* ---------- app shell ---------- */
+#app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100%; }
+aside { background: var(--side); color: var(--side-ink); padding: 20px 14px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+aside .logo { color: #fff; padding: 4px 8px 22px; }
+aside nav { display: grid; gap: 2px; }
+aside nav button { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 0; background: none; color: var(--side-ink); border-radius: 8px; cursor: pointer; text-align: left; font-weight: 500; }
+aside nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
+aside nav button.on { background: rgba(255,255,255,.1); color: #fff; }
+aside nav .sect { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #7684b3; padding: 16px 12px 6px; }
+aside .me { margin-top: auto; border-top: 1px solid rgba(255,255,255,.08); padding: 14px 8px 0; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: #3b63ea; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+aside .me .who { min-width: 0; flex: 1; }
+aside .me .who b { display: block; color: #fff; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+aside .me .who span { font-size: 12px; color: #8a97c3; }
+aside .me button { background: none; border: 0; color: #8a97c3; cursor: pointer; padding: 6px; border-radius: 6px; }
+aside .me button:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+.content { padding: 28px 36px 48px; max-width: 1240px; width: 100%; min-width: 0; }
+.panel, .split > *, .grid2 > *, .grid3 > * { min-width: 0; }
+.hint a, .fine a { color: var(--brand); text-decoration: none; font-weight: 600; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.page-head h1 { font-size: 24px; margin: 0; letter-spacing: -.02em; font-weight: 650; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.panel-h { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); gap: 12px; }
+.panel-h h3 { margin: 0; font-size: 15px; font-weight: 650; }
+.panel-h .sub { color: var(--muted); font-size: 13px; }
+.panel-b { padding: 20px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+.stack { display: grid; gap: 20px; }
+
+/* stat tiles */
+.stat { padding: 18px 20px; }
+.stat .k { color: var(--muted); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.stat .v { font-size: 26px; font-weight: 650; letter-spacing: -.02em; margin-top: 6px; }
+.stat .s { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+/* account cards */
+.accounts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.acard { border-radius: var(--radius); padding: 20px; color: #fff; position: relative; overflow: hidden; min-height: 158px; display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.acard:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16,24,40,.18); }
+.acard.SAVINGS { background: linear-gradient(135deg, #2a55e5, #1a3aa8); }
+.acard.CURRENT { background: linear-gradient(135deg, #0e7c66, #075a4b); }
+.acard::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.07); right: -70px; top: -90px; }
+.acard .t { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.acard .b { font-size: 26px; font-weight: 650; letter-spacing: -.02em; margin-top: auto; }
+.acard .n { font-size: 13px; opacity: .85; letter-spacing: .06em; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+.acard .copy { background: rgba(255,255,255,.15); border: 0; color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 12px; cursor: pointer; position: relative; z-index: 1; }
+.acard.add { background: #fff; border: 1.5px dashed var(--line-2); color: var(--muted); align-items: center; justify-content: center; gap: 8px; }
+.acard.add::after { display: none; }
+.acard.add:hover { border-color: var(--brand); color: var(--brand); box-shadow: none; }
+
+/* quick actions */
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.qa { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; text-align: left; color: var(--ink); transition: border-color .15s, background .15s; }
+.qa:hover { border-color: var(--brand); background: var(--brand-soft); }
+.qa .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.qa b { font-weight: 600; } .qa span { color: var(--muted); font-size: 12px; margin-top: -8px; }
+
+/* tables / lists */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 20px; background: #f9fafb; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--ink-2); }
+tr:last-child td { border-bottom: 0; }
+table.compact th, table.compact td { padding-left: 12px; padding-right: 12px; }
+table.compact th:first-child, table.compact td:first-child { padding-left: 20px; }
+th.r, td.r { text-align: right; }
+.tx { display: flex; align-items: center; gap: 12px; }
+.tx .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.tx .ic.in { background: var(--ok-soft); color: var(--ok); } .tx .ic.out { background: var(--bad-soft); color: var(--bad); }
+.tx b { display: block; color: var(--ink); font-weight: 600; } .tx small { color: var(--muted); }
+.amt-in { color: var(--ok); font-weight: 600; } .amt-out { color: var(--ink); font-weight: 600; }
+.empty { padding: 36px 20px; text-align: center; color: var(--muted); }
+.empty svg.i { width: 28px; height: 28px; color: var(--faint); margin-bottom: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #f2f4f7; color: var(--ink-2); white-space: nowrap; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); } .badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); } .badge.brand { background: var(--brand-soft); color: var(--brand); }
+.badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.filters { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.filters .field { margin: 0; min-width: 160px; }
+
+/* notifications */
+.notif { display: flex; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.notif:last-child { border-bottom: 0; }
+.notif .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); flex: none; }
+.notif .m { color: var(--ink); } .notif .t { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+/* chat */
+.chat-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 20px; height: calc(100vh - 150px); min-height: 520px; }
+.chat-panel { display: flex; flex-direction: column; min-height: 0; }
+.chat { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.msg-row { display: flex; gap: 12px; max-width: 88%; }
+.msg-row.me { align-self: flex-end; flex-direction: row-reverse; }
+.msg-row .avatar { width: 30px; height: 30px; font-size: 12px; }
+.msg-row.ai .avatar { background: var(--brand-soft); color: var(--brand); }
+.bubble { padding: 12px 15px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+.me .bubble { background: var(--brand); color: #fff; border-top-right-radius: 4px; }
+.ai .bubble { background: #f2f4f7; color: var(--ink); border-top-left-radius: 4px; }
+.ai .bubble.blocked { background: var(--bad-soft); }
+.ai .bubble.notfound { background: var(--warn-soft); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.src { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: #fff; font-size: 12px; color: var(--ink-2); }
+.src svg.i { width: 14px; height: 14px; color: var(--brand); }
+.src em { color: var(--muted); font-style: normal; }
+.fine { font-size: 12px; color: var(--muted); margin-top: 8px; }
+details.tech { margin-top: 8px; font-size: 12px; color: var(--muted); }
+details.tech summary { cursor: pointer; }
+details.tech pre { background: #fff; border: 1px solid var(--line); padding: 10px; border-radius: 8px; max-height: 260px; overflow: auto; font-size: 11.5px; }
+.typing span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); margin-right: 4px; animation: blink 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.composer { border-top: 1px solid var(--line); padding: 14px; display: flex; gap: 10px; align-items: flex-end; }
+.composer textarea { resize: none; min-height: 44px; max-height: 140px; border-radius: 10px; }
+.composer .btn { height: 44px; width: 44px; padding: 0; border-radius: 10px; }
+.ctx { padding: 10px 14px 0; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+.ctx select { width: auto; padding: 5px 10px; font-size: 13px; }
+.chips { display: grid; gap: 8px; }
+.chip { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--ink-2); transition: border-color .15s, background .15s; }
+.chip:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-2); }
+.chip small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; margin-bottom: 2px; }
+.welcome { margin: auto; text-align: center; max-width: 420px; color: var(--muted); }
+.welcome .big { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; margin: 0 auto 12px; }
+.welcome .big svg.i { width: 26px; height: 26px; }
+.welcome h3 { color: var(--ink); margin: 0 0 6px; font-size: 18px; }
+
+/* admin */
+.drop { display: block; border: 1.5px dashed var(--line-2); border-radius: 10px; padding: 22px; text-align: center; color: var(--muted); cursor: pointer; transition: border-color .15s, background .15s; }
+.drop:hover, .drop.over { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-2); }
+.drop b { color: var(--brand); }
+.drop svg.i { width: 26px; height: 26px; margin-bottom: 6px; }
+.bar { height: 8px; background: #eef0f4; border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--brand); border-radius: 99px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 13px; }
+.kv span { color: var(--muted); }
+.svc { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.svc:last-child { border-bottom: 0; }
+.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; }
+.trunc { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* modal + toast */
+.overlay { position: fixed; inset: 0; background: rgba(16,24,40,.45); display: grid; place-items: center; z-index: 50; padding: 20px; animation: fade .15s; }
+@keyframes fade { from { opacity: 0; } }
+.modal { background: #fff; border-radius: 14px; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(16,24,40,.25); animation: pop .18s; }
+@keyframes pop { from { transform: translateY(8px) scale(.98); opacity: 0; } }
+.modal-h { padding: 20px 24px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.modal-h h3 { margin: 0; font-size: 18px; } .modal-h p { margin: 4px 0 0; color: var(--muted); }
+.modal-h button { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 4px; }
+.modal-b { padding: 8px 24px 24px; }
+.modal-f { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+.toasts { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 10px; z-index: 60; }
+.toast { background: #101828; color: #fff; padding: 12px 16px; border-radius: 10px; box-shadow: 0 10px 24px rgba(16,24,40,.25); display: flex; gap: 10px; align-items: center; min-width: 260px; max-width: 420px; animation: pop .2s; }
+.toast.ok svg.i { color: #6ce9a6; } .toast.err svg.i { color: #fda29b; }
+
+@media (max-width: 1000px) {
+  #auth { grid-template-columns: 1fr; } #auth .hero { display: none; }
+  #app { grid-template-columns: 1fr; } aside { position: static; height: auto; }
+  .grid2, .grid3, .split, .chat-wrap { grid-template-columns: 1fr; } .quick { grid-template-columns: 1fr 1fr; }
+  .content { padding: 20px; }
+}
 </style>
 </head>
 <body>
-<header><h1>Nimbus Retail Bank</h1><span class="muted">microservices + AI assistant (prototype)</span>
-  <span class="who" id="who"></span><button class="btn ghost hidden" id="logout" style="margin:0">Log out</button></header>
-<nav id="tabs" class="hidden"></nav>
 
-<main>
-  <!-- LOGIN -->
-  <section id="login" class="card">
-    <h2>Sign in</h2>
-    <label>Email</label><input id="l-email" type="email" autocomplete="username">
-    <label>Password (min 8 characters)</label><input id="l-pass" type="password" autocomplete="current-password">
-    <button class="btn" id="b-login">Log in</button>
-    <button class="btn ghost" id="b-register">Register as new customer</button>
-    <div class="msg" id="m-login"></div>
-    <p class="muted" style="margin-top:14px">Admin credentials are <code>ADMIN_EMAIL</code> / <code>ADMIN_PASSWORD</code> from your <code>.env</code>.</p>
-  </section>
-
-  <!-- BANKING -->
-  <section id="p-banking" class="hidden">
-    <div class="card" id="profile-card">
-      <h2>Customer profile</h2>
-      <div id="profile-view" class="muted">Loading...</div>
-      <div id="profile-form" class="hidden">
-        <p class="muted">Create your profile before opening an account.</p>
-        <div class="row"><div><label>Full name</label><input id="c-name"></div>
-          <div><label>Date of birth</label><input id="c-dob" type="date"></div></div>
-        <div class="row"><div><label>Phone</label><input id="c-phone"></div><div><label>Address</label><input id="c-addr"></div></div>
-        <button class="btn" id="b-profile">Create profile</button>
-      </div>
-      <div class="msg" id="m-profile"></div>
-    </div>
-
-    <div class="card">
-      <h2>My accounts</h2>
-      <table><thead><tr><th>Account number</th><th>Type</th><th>Status</th><th class="num">Balance</th><th></th></tr></thead>
-        <tbody id="acc-body"></tbody></table>
-      <div class="row" style="max-width:420px"><div><label>Open new account</label>
-        <select id="acc-type"><option>SAVINGS</option><option>CURRENT</option></select></div>
-        <div style="flex:0"><button class="btn" id="b-open">Open</button></div></div>
-      <div class="msg" id="m-acc"></div>
-    </div>
-
-    <div class="grid">
-      <div class="card"><h2>Deposit / withdraw</h2>
-        <label>Account</label><select class="acc-select" id="dw-acc"></select>
-        <label>Amount (INR)</label><input id="dw-amt" type="number" min="0.01" step="0.01">
-        <label>Description</label><input id="dw-desc" placeholder="e.g. Salary">
-        <button class="btn" id="b-dep">Deposit</button> <button class="btn ghost" id="b-wd">Withdraw</button>
-        <div class="msg" id="m-dw"></div></div>
-      <div class="card"><h2>Transfer</h2>
-        <label>From</label><select class="acc-select" id="t-from"></select>
-        <label>To account number (11 digits)</label><input id="t-to">
-        <label>Amount (INR)</label><input id="t-amt" type="number" min="0.01" step="0.01">
-        <label>Description</label><input id="t-desc">
-        <button class="btn" id="b-tr">Transfer</button>
-        <div class="msg" id="m-tr"></div></div>
-    </div>
-
-    <div class="card"><h2>Statement</h2>
-      <div class="row" style="max-width:640px"><div><label>Account</label><select class="acc-select" id="s-acc"></select></div>
-        <div><label>From</label><input id="s-from" type="date"></div><div><label>To</label><input id="s-to" type="date"></div>
-        <div style="flex:0"><button class="btn" id="b-stmt">Show</button></div></div>
-      <table style="margin-top:12px"><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Counterparty</th>
-        <th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody id="s-body"></tbody></table>
-      <div class="msg" id="m-stmt"></div>
-    </div>
-  </section>
-
-  <!-- NOTIFICATIONS -->
-  <section id="p-notifications" class="hidden">
-    <div class="card"><h2>Notifications <button class="btn ghost" id="b-notif" style="margin:0 0 0 8px;padding:2px 10px">Refresh</button></h2>
-      <p class="muted">Recorded asynchronously by notification-service from RabbitMQ events.</p>
-      <table><thead><tr><th>Time</th><th>Event</th><th>Message</th></tr></thead><tbody id="n-body"></tbody></table></div>
-  </section>
-
-  <!-- ASSISTANT -->
-  <section id="p-assistant" class="hidden">
-    <div class="card"><h2>AI Assistant</h2>
-      <p class="muted">Answers come only from the bank's policy documents in Azure Blob Storage, with citations.
-        Ask about your own transactions by picking an account. Try: "What is the minimum balance for a savings account?",
-        "How do I dispute a card transaction?", "Explain my last three transactions".</p>
-      <div class="chat" id="chat"></div>
-      <div class="row" style="margin-top:12px">
-        <div><textarea id="q" placeholder="Ask a question about the bank's products, fees or policies"></textarea></div>
-        <div style="flex:0 0 220px"><label>Account for transaction questions</label>
-          <select id="q-acc"><option value="">(none)</option></select>
-          <button class="btn" id="b-ask" style="width:100%">Ask</button></div>
+<!-- ======================= AUTH ======================= -->
+<div id="auth" class="hidden">
+  <div class="hero">
+    <div class="logo"><div class="mark"><svg viewBox="0 0 24 24"><path d="M6 18V6l12 12V6"/></svg></div>Nimbus Retail Bank</div>
+    <div>
+      <h2>Everyday banking, with an assistant that cites its sources.</h2>
+      <p>Open accounts, move money and track every rupee. Ask policy questions and get answers grounded in the bank's own documents.</p>
+      <div class="feat">
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Atomic, idempotent transfers with a full audit trail</span></div>
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>AI answers only from approved policy documents, with citations</span></div>
+        <div><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Card numbers masked, injection attempts blocked, every request logged</span></div>
       </div>
     </div>
-  </section>
+    <div style="color:#8ea2e8;font-size:12px">Training prototype · fictional bank · not a real banking service</div>
+  </div>
+  <div class="form-side">
+    <div class="auth-card">
+      <h1 id="auth-title">Welcome back</h1>
+      <div style="color:var(--muted)" id="auth-sub">Sign in to your account.</div>
+      <div class="seg"><button id="tab-login" class="on">Sign in</button><button id="tab-reg">Create account</button></div>
+      <form id="auth-form" autocomplete="on">
+        <div class="field"><label for="a-email">Email</label><input id="a-email" type="text" autocomplete="username" placeholder="you@example.com" required></div>
+        <div class="field"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="At least 8 characters" required></div>
+        <button class="btn block" id="a-submit" type="submit">Sign in</button>
+        <div class="err-text" id="a-err"></div>
+      </form>
+      <div class="fine">Administrators sign in with <span class="mono">ADMIN_EMAIL</span> / <span class="mono">ADMIN_PASSWORD</span> from the <span class="mono">.env</span> file.</div>
+    </div>
+  </div>
+</div>
 
-  <!-- ADMIN -->
-  <section id="p-admin" class="hidden">
-    <div class="card"><h2>Policy documents (Azure Blob container)</h2>
-      <table><thead><tr><th>Name</th><th class="num">Size</th><th>Uploaded</th><th></th></tr></thead><tbody id="d-body"></tbody></table>
-      <div class="row" style="max-width:640px"><div><label>Upload PDF / DOCX / TXT</label><input type="file" id="d-file" accept=".pdf,.docx,.txt"></div>
-        <div style="flex:0"><button class="btn" id="b-up">Upload</button></div>
-        <div style="flex:0"><button class="btn ghost" id="b-ingest">Run ingestion</button></div></div>
-      <div class="msg" id="m-doc"></div>
-    </div>
-    <div class="grid">
-      <div class="card"><h2>Vector DB</h2><div id="vec"></div></div>
-      <div class="card"><h2>Token usage and cost</h2><div id="usage"></div></div>
-    </div>
-    <div class="card"><h2>Audit log (latest 25) <button class="btn ghost" id="b-audit" style="margin:0 0 0 8px;padding:2px 10px">Refresh</button></h2>
-      <table><thead><tr><th>Time</th><th>User</th><th>Endpoint</th><th>Outcome</th><th>Masked question</th><th class="num">Tokens</th></tr></thead>
-        <tbody id="a-body"></tbody></table></div>
-    <div class="card"><h2>Human escalations</h2>
-      <table><thead><tr><th>Ticket</th><th>Time</th><th>Reason</th><th>Question</th></tr></thead><tbody id="e-body"></tbody></table></div>
-    <div class="card"><h2>Service health</h2><div id="health"></div></div>
-  </section>
-</main>
+<!-- ======================= APP ======================= -->
+<div id="app" class="hidden">
+  <aside>
+    <div class="logo"><div class="mark"><svg viewBox="0 0 24 24"><path d="M6 18V6l12 12V6"/></svg></div>Nimbus Bank</div>
+    <nav id="nav"></nav>
+    <div class="me"><div class="avatar" id="me-av"></div><div class="who"><b id="me-name"></b><span id="me-role"></span></div>
+      <button id="logout" title="Sign out"><svg class="i" viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></button></div>
+  </aside>
+  <div class="content" id="content"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
 
 <script>
-const $ = (id) => document.getElementById(id);
-let token = sessionStorage.getItem("token"), me = null, accounts = [];
+/* ============================================================ helpers */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = v => "₹" + Number(v || 0).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtDate = s => s ? new Date(s).toLocaleString("en-IN", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "";
+const fmtDay = s => s ? new Date(s).toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"}) : "";
+const grp = n => String(n || "").replace(/(\d{4})(?=\d)/g, "$1 ");
+const initials = s => (s || "?").split(/[\s@.]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
 
-function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function money(v) { return Number(v).toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2}); }
-function when(s) { return s ? new Date(s).toLocaleString() : ""; }
-function show(id, text, ok) { const m = $(id); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text; }
-function clear(id) { $(id).className = "msg"; }
+const ICONS = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  swap: '<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  shield: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  down: '<path d="M12 5v14M5 12l7 7 7-7"/>',
+  up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  x: '<path d="M18 6L6 18M6 6l12 12"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  ticket: '<path d="M3 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/>',
+  pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+};
+const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24">${ICONS[n] || ""}</svg>`;
+
+function toast(msg, ok = true) {
+  const t = document.createElement("div");
+  t.className = "toast " + (ok ? "ok" : "err");
+  t.innerHTML = ic(ok ? "check" : "alert") + `<span>${esc(msg)}</span>`;
+  $("#toasts").appendChild(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+let token = sessionStorage.getItem("token"), me = null, profile = null, accounts = [];
 
 async function api(method, path, body, isForm) {
   const headers = {};
@@ -176,197 +323,526 @@ async function api(method, path, body, isForm) {
   if (body && !isForm) headers["Content-Type"] = "application/json";
   const r = await fetch(path, {method, headers, body: isForm ? body : (body ? JSON.stringify(body) : undefined)});
   let data = null; try { data = await r.json(); } catch (e) {}
-  if (r.status === 401 && token) { logout(); }
-  if (!r.ok) { const e = data && data.error; throw new Error((e ? e.message || e.code : "HTTP " + r.status) + (r.status ? ` (HTTP ${r.status})` : "")); }
+  if (r.status === 401 && token && path !== "/auth/login") { logout(); throw new Error("Your session expired. Please sign in again."); }
+  if (!r.ok) {
+    const e = data && data.error;
+    let m = e ? (e.message || e.code) : "Request failed (HTTP " + r.status + ")";
+    if (e && Array.isArray(e.details)) m += ": " + e.details.map(d => (d.field ? d.field.replace(/^(body|query)\./, "") + " - " : "") + (d.msg || d.message || "")).join("; ");
+    const err = new Error(m); err.status = r.status; throw err;
+  }
   return data;
 }
-async function busy(btn, fn) { btn.disabled = true; try { await fn(); } finally { btn.disabled = false; } }
-
-// ---------- auth ----------
-async function login(email, password) {
-  const r = await api("POST", "/auth/login", {email, password});
-  token = r.access_token; sessionStorage.setItem("token", token);
-  await start();
-}
-$("b-login").onclick = () => busy($("b-login"), async () => {
-  try { await login($("l-email").value.trim(), $("l-pass").value); } catch (e) { show("m-login", e.message); }
-});
-$("b-register").onclick = () => busy($("b-register"), async () => {
-  try { await api("POST", "/auth/register", {email: $("l-email").value.trim(), password: $("l-pass").value});
-        await login($("l-email").value.trim(), $("l-pass").value); } catch (e) { show("m-login", e.message); }
-});
-function logout() { token = null; me = null; sessionStorage.removeItem("token"); location.reload(); }
-$("logout").onclick = logout;
-
-// ---------- tabs ----------
-const PAGES = [["banking","Banking"],["notifications","Notifications"],["assistant","AI Assistant"],["admin","Admin"]];
-function tab(name) {
-  PAGES.forEach(([p]) => $("p-" + p).classList.toggle("hidden", p !== name));
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.p === name));
-  if (name === "notifications") loadNotifications();
-  if (name === "admin") loadAdmin();
-}
-async function start() {
-  me = await api("GET", "/auth/me");
-  $("login").classList.add("hidden"); $("logout").classList.remove("hidden"); $("tabs").classList.remove("hidden");
-  $("who").textContent = `${me.email} · ${me.role}`;
-  $("tabs").innerHTML = PAGES.filter(([p]) => p !== "admin" || me.role === "ADMIN")
-    .map(([p, l]) => `<button data-p="${p}">${l}</button>`).join("");
-  document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.p));
-  tab("banking"); loadProfile(); loadAccounts();
+async function busy(btn, fn) {
+  const html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>' + (btn.dataset.busy || "");
+  try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = html; }
 }
 
-// ---------- banking ----------
-async function loadProfile() {
-  try {
-    const p = await api("GET", "/customers/me");
-    $("profile-view").innerHTML = `<b>${esc(p.full_name)}</b> · born ${esc(p.date_of_birth)} · ${esc(p.address || "")}
-      · KYC <span class="pill ${p.kyc_status === "VERIFIED" ? "ok" : "warn"}">${esc(p.kyc_status)}</span>`;
-    $("profile-form").classList.add("hidden");
-  } catch (e) {
-    $("profile-view").textContent = me.role === "ADMIN" ? "Admins do not need a customer profile." : "No profile yet.";
-    if (me.role !== "ADMIN") $("profile-form").classList.remove("hidden");
-  }
+/* ============================================================ modal */
+function modal(title, sub, bodyHtml, onSubmit, submitLabel = "Confirm") {
+  const o = document.createElement("div");
+  o.className = "overlay";
+  o.innerHTML = `<form class="modal"><div class="modal-h"><div><h3>${esc(title)}</h3>${sub ? `<p>${esc(sub)}</p>` : ""}</div>
+    <button type="button" data-x>${ic("x")}</button></div>
+    <div class="modal-b">${bodyHtml}<div class="err-text" data-err></div>
+    <div class="modal-f"><button type="button" class="btn secondary" data-x>Cancel</button><button class="btn" type="submit">${esc(submitLabel)}</button></div></div></form>`;
+  const close = () => o.remove();
+  o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-x]")) close(); });
+  document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+  $("form", o).onsubmit = async e => {
+    e.preventDefault();
+    const btn = $("button[type=submit]", o);
+    await busy(btn, async () => {
+      try { await onSubmit(o); close(); } catch (err) { $("[data-err]", o).textContent = err.message; }
+    });
+  };
+  document.body.appendChild(o);
+  const first = $("input, select", o); if (first) first.focus();
+  return o;
 }
-$("b-profile").onclick = () => busy($("b-profile"), async () => {
-  try { await api("POST", "/customers", {full_name: $("c-name").value, date_of_birth: $("c-dob").value,
-          phone: $("c-phone").value || null, address: $("c-addr").value});
-        clear("m-profile"); loadProfile(); } catch (e) { show("m-profile", e.message); }
-});
-async function loadAccounts() {
+const accOptions = (sel) => accounts.map(a => `<option value="${esc(a.account_id)}" ${a.account_id === sel ? "selected" : ""}>${esc(a.type === "SAVINGS" ? "Savings" : "Current")} · ${esc(grp(a.account_number))} · ${inr(a.balance)}</option>`).join("");
+function needAccount() { if (!accounts.length) { toast("Open an account first.", false); return true; } return false; }
+
+function openAccountModal() {
+  if (!profile) { toast("Complete your profile before opening an account.", false); go("profile"); return; }
+  modal("Open a new account", "Accounts are opened instantly with a zero balance.",
+    `<div class="field"><label>Account type</label><select name="type"><option value="SAVINGS">Savings account</option><option value="CURRENT">Current account</option></select></div>`,
+    async o => { const a = await api("POST", "/accounts", {type: $("[name=type]", o).value});
+                 toast(`Account ${grp(a.account_number)} opened`); await refresh(); }, "Open account");
+}
+function cashModal(kind, sel) {
+  if (needAccount()) return;
+  const dep = kind === "deposit";
+  modal(dep ? "Deposit money" : "Withdraw money", dep ? "Add funds to one of your accounts." : "Take money out of one of your accounts.",
+    `<div class="field"><label>Account</label><select name="acc">${accOptions(sel)}</select></div>
+     <div class="field"><label>Amount</label><div class="amount-wrap"><span>₹</span><input name="amt" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+     <div class="field"><label>Description <span style="color:var(--faint);font-weight:400">(optional)</span></label><input name="desc" placeholder="${dep ? "e.g. Salary" : "e.g. ATM cash"}" maxlength="140"></div>`,
+    async o => {
+      const r = await api("POST", "/transactions/" + kind, {account_id: $("[name=acc]", o).value, amount: Number($("[name=amt]", o).value),
+                                                          description: $("[name=desc]", o).value || undefined});
+      toast(`${dep ? "Deposited" : "Withdrew"} ${inr(r.amount)} · new balance ${inr(r.balance)}`); await refresh();
+    }, dep ? "Deposit" : "Withdraw");
+}
+function transferModal(sel) {
+  if (needAccount()) return;
+  const others = accounts.length > 1 ? `<div class="hint">Your own accounts: ${accounts.map(a => `<a href="#" style="margin-left:8px" data-fill="${esc(a.account_number)}">${esc(grp(a.account_number))}</a>`).join("")}</div>` : "";
+  const o = modal("Transfer money", "Send money to any Nimbus account. Transfers are instant.",
+    `<div class="field"><label>From</label><select name="from">${accOptions(sel)}</select></div>
+     <div class="field"><label>To account number</label><input name="to" inputmode="numeric" placeholder="11-digit account number" required pattern="\\d{11}" title="11 digits">${others}</div>
+     <div class="field"><label>Amount</label><div class="amount-wrap"><span>₹</span><input name="amt" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+     <div class="field"><label>Note <span style="color:var(--faint);font-weight:400">(optional)</span></label><input name="desc" placeholder="e.g. Rent share" maxlength="140"></div>`,
+    async o => {
+      const to = $("[name=to]", o).value.replace(/\s/g, "");
+      const r = await api("POST", "/transactions/transfer", {from_account: $("[name=from]", o).value, to_account: to,
+        amount: Number($("[name=amt]", o).value), description: $("[name=desc]", o).value || undefined, requestId: crypto.randomUUID()});
+      toast(`Sent ${inr($("[name=amt]", o).value)} to ${grp(to)} · balance ${inr(r.from_balance)}`); await refresh();
+    }, "Send money");
+  o.querySelectorAll("[data-fill]").forEach(a => a.onclick = e => { e.preventDefault(); $("[name=to]", o).value = a.dataset.fill; });
+  const syncOwn = () => { const from = accounts.find(a => a.account_id === $("[name=from]", o).value);
+    o.querySelectorAll("[data-fill]").forEach(a => a.style.display = from && a.dataset.fill === from.account_number ? "none" : ""); };
+  $("[name=from]", o).addEventListener("change", syncOwn); syncOwn();
+}
+
+/* ============================================================ auth */
+let regMode = false;
+function setMode(reg) {
+  regMode = reg;
+  $("#tab-login").classList.toggle("on", !reg); $("#tab-reg").classList.toggle("on", reg);
+  $("#auth-title").textContent = reg ? "Create your account" : "Welcome back";
+  $("#auth-sub").textContent = reg ? "Open a customer account in under a minute." : "Sign in to your account.";
+  $("#a-submit").textContent = reg ? "Create account" : "Sign in";
+  $("#a-pass").autocomplete = reg ? "new-password" : "current-password";
+  $("#a-err").textContent = "";
+}
+$("#tab-login").onclick = () => setMode(false);
+$("#tab-reg").onclick = () => setMode(true);
+$("#auth-form").onsubmit = e => {
+  e.preventDefault();
+  busy($("#a-submit"), async () => {
+    const email = $("#a-email").value.trim(), password = $("#a-pass").value;
+    try {
+      if (regMode) await api("POST", "/auth/register", {email, password});
+      const r = await api("POST", "/auth/login", {email, password});
+      token = r.access_token; sessionStorage.setItem("token", token);
+      await boot();
+    } catch (err) { $("#a-err").textContent = err.status === 401 ? "Incorrect email or password." : err.message; }
+  });
+};
+function logout() { token = null; sessionStorage.removeItem("token"); location.hash = ""; location.reload(); }
+$("#logout").onclick = logout;
+
+/* ============================================================ shell */
+const NAV = [
+  {id: "dashboard", label: "Dashboard", icon: "home"},
+  {id: "activity", label: "Transactions", icon: "list"},
+  {id: "assistant", label: "AI Assistant", icon: "sparkle"},
+  {id: "notifications", label: "Notifications", icon: "bell"},
+  {id: "profile", label: "Profile", icon: "user"},
+  {sect: "Administration", admin: true},
+  {id: "documents", label: "Policy documents", icon: "file", admin: true},
+  {id: "insights", label: "AI usage & audit", icon: "chart", admin: true},
+  {id: "health", label: "System health", icon: "pulse", admin: true},
+];
+const isAdmin = () => me && me.role === "ADMIN";
+function renderNav(active) {
+  $("#nav").innerHTML = NAV.filter(n => !n.admin || isAdmin()).map(n => n.sect ? `<div class="sect">${esc(n.sect)}</div>`
+    : `<button data-go="${n.id}" class="${n.id === active ? "on" : ""}">${ic(n.icon)}${esc(n.label)}</button>`).join("");
+  $("#nav").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+}
+function go(page) { location.hash = page; }
+window.addEventListener("hashchange", route);
+function route() {
+  const page = (location.hash || "#dashboard").slice(1);
+  const valid = NAV.find(n => n.id === page && (!n.admin || isAdmin()));
+  const p = valid ? page : "dashboard";
+  renderNav(p);
+  const c = $("#content");
+  c.innerHTML = "";
+  PAGES[p](c);
+  window.scrollTo(0, 0);
+}
+async function refresh() {
   try { accounts = await api("GET", "/accounts"); } catch (e) { accounts = []; }
-  $("acc-body").innerHTML = accounts.length ? accounts.map(a => `<tr><td>${esc(a.account_number)}</td><td>${esc(a.type)}</td>
-     <td>${esc(a.status)}</td><td class="num">${esc(a.currency)} ${money(a.balance)}</td>
-     <td><button class="btn ghost" style="margin:0;padding:2px 10px" onclick="stmt('${esc(a.account_id)}')">Statement</button></td></tr>`).join("")
-    : `<tr><td colspan="5" class="muted">No accounts yet.</td></tr>`;
-  const opts = accounts.map(a => `<option value="${esc(a.account_id)}">${esc(a.account_number)} (${esc(a.type)}, ${money(a.balance)})</option>`).join("");
-  document.querySelectorAll(".acc-select").forEach(s => { const v = s.value; s.innerHTML = opts; if (v) s.value = v; });
-  const qv = $("q-acc").value; $("q-acc").innerHTML = `<option value="">(none)</option>` + opts; $("q-acc").value = qv;
+  const page = (location.hash || "#dashboard").slice(1);
+  if (["dashboard", "activity"].includes(page)) route();
 }
-$("b-open").onclick = () => busy($("b-open"), async () => {
-  try { const a = await api("POST", "/accounts", {type: $("acc-type").value});
-        show("m-acc", `Account ${a.account_number} opened.`, true); loadAccounts(); } catch (e) { show("m-acc", e.message); }
-});
-async function money_op(kind) {
-  try {
-    const r = await api("POST", "/transactions/" + kind, {account_id: $("dw-acc").value, amount: Number($("dw-amt").value),
-                       description: $("dw-desc").value || undefined});
-    show("m-dw", `${kind === "deposit" ? "Deposited" : "Withdrew"} ${money($("dw-amt").value)}. New balance ${money(r.balance ?? r.new_balance ?? 0)}.`, true);
-    loadAccounts();
-  } catch (e) { show("m-dw", e.message); }
+async function boot() {
+  me = await api("GET", "/auth/me");
+  try { profile = await api("GET", "/customers/me"); } catch (e) { profile = null; }
+  try { accounts = await api("GET", "/accounts"); } catch (e) { accounts = []; }
+  const name = profile ? profile.full_name : me.email;
+  $("#me-av").textContent = initials(name);
+  $("#me-name").textContent = name;
+  $("#me-role").textContent = isAdmin() ? "Administrator" : "Customer";
+  $("#auth").classList.add("hidden"); $("#app").classList.remove("hidden");
+  if (!profile && !isAdmin() && !location.hash) location.hash = "profile";
+  route();
 }
-$("b-dep").onclick = () => busy($("b-dep"), () => money_op("deposit"));
-$("b-wd").onclick = () => busy($("b-wd"), () => money_op("withdraw"));
-$("b-tr").onclick = () => busy($("b-tr"), async () => {
-  try {
-    const r = await api("POST", "/transactions/transfer", {from_account: $("t-from").value, to_account: $("t-to").value.trim(),
-       amount: Number($("t-amt").value), description: $("t-desc").value || undefined, requestId: crypto.randomUUID()});
-    show("m-tr", `Transfer ${r.status}. Your balance is now ${money(r.from_balance)}.`, true); loadAccounts();
-  } catch (e) { show("m-tr", e.message); }
-});
-async function stmt(id) {
-  if (id) $("s-acc").value = id;
-  let q = []; if ($("s-from").value) q.push("from=" + $("s-from").value); if ($("s-to").value) q.push("to=" + $("s-to").value);
-  try {
-    const s = await api("GET", `/accounts/${$("s-acc").value}/statement` + (q.length ? "?" + q.join("&") : ""));
-    clear("m-stmt");
-    $("s-body").innerHTML = s.transactions.length ? s.transactions.map(t => `<tr><td>${when(t.date)}</td><td>${esc(t.type)}</td>
-      <td>${esc(t.description)}</td><td>${esc(t.counterparty_account || "")}</td><td class="num">${money(t.amount)}</td>
-      <td class="num">${money(t.running_balance)}</td></tr>`).join("") : `<tr><td colspan="6" class="muted">No transactions.</td></tr>`;
-  } catch (e) { show("m-stmt", e.message); }
-}
-$("b-stmt").onclick = () => stmt();
+const head = (title, sub, actions = "") => `<div class="page-head"><div><h1>${esc(title)}</h1>${sub ? `<p>${sub}</p>` : ""}</div><div style="display:flex;gap:10px">${actions}</div></div>`;
+const emptyState = (icon, text) => `<div class="empty">${ic(icon)}<div>${text}</div></div>`;
 
-// ---------- notifications ----------
-async function loadNotifications() {
-  try { const n = await api("GET", "/notifications");
-    $("n-body").innerHTML = n.length ? n.map(x => `<tr><td>${when(x.created_at)}</td><td><span class="pill">${esc(x.type)}</span></td>
-      <td>${esc(x.message)}</td></tr>`).join("") : `<tr><td colspan="3" class="muted">No notifications.</td></tr>`;
-  } catch (e) { $("n-body").innerHTML = `<tr><td colspan="3">${esc(e.message)}</td></tr>`; }
+function txRow(t, showAcc) {
+  const incoming = ["DEPOSIT", "TRANSFER_IN"].includes(t.type);
+  const label = {DEPOSIT: "Deposit", WITHDRAWAL: "Withdrawal", TRANSFER_IN: "Transfer received", TRANSFER_OUT: "Transfer sent"}[t.type] || t.type;
+  const cp = t.counterparty_account ? (incoming ? "from " : "to ") + grp(t.counterparty_account) : "";
+  return `<tr><td><div class="tx"><div class="ic ${incoming ? "in" : "out"}">${ic(incoming ? "down" : "up")}</div>
+      <div><b>${esc(t.description || label)}</b><small>${esc(label)}${cp ? " · " + esc(cp) : ""}${showAcc ? " · " + esc(grp(t._acc)) : ""}</small></div></div></td>
+    <td class="num" style="color:var(--muted);white-space:nowrap">${fmtDate(t.date)}</td>
+    <td class="r num ${incoming ? "amt-in" : "amt-out"}" style="white-space:nowrap">${incoming ? "+" : "−"}${inr(Math.abs(t.amount))}</td>
+    <td class="r num" style="color:var(--muted)">${inr(t.running_balance)}</td></tr>`;
 }
-$("b-notif").onclick = loadNotifications;
+async function allRecent(limit) {
+  const lists = await Promise.all(accounts.map(a => api("GET", `/accounts/${a.account_id}/statement`)
+    .then(s => s.transactions.map(t => ({...t, _acc: a.account_number}))).catch(() => [])));
+  return lists.flat().sort((x, y) => y.date.localeCompare(x.date)).slice(0, limit);
+}
 
-// ---------- assistant ----------
-function bubble(cls, html) { const d = document.createElement("div"); d.className = "bubble " + cls; d.innerHTML = html;
-  $("chat").appendChild(d); $("chat").scrollTop = $("chat").scrollHeight; return d; }
-const STATUS_PILL = {answered:"ok", not_found:"warn", blocked:"bad", refused:"bad", escalated:"warn", filtered:"bad"};
-$("b-ask").onclick = () => busy($("b-ask"), async () => {
-  const question = $("q").value.trim(); if (!question) return;
-  bubble("me", esc(question)); $("q").value = "";
-  const wait = bubble("ai", `<span class="muted">Thinking...</span>`);
-  try {
-    const body = {question}; if ($("q-acc").value) body.account_id = $("q-acc").value;
-    const r = await api("POST", "/ai/chat", body);
-    const src = (r.sources || []).map(s => `${esc(s.document)} p.${esc(s.page)} (score ${s.score})`).join("; ");
-    const g = r.guardrails || {};
-    const pii = g.pii_masked && Object.keys(g.pii_masked).length ? ` · PII masked: ${esc(JSON.stringify(g.pii_masked))}` : "";
-    const tools = (r.tool_calls || []).length ? ` · tool: ${esc(r.tool_calls.map(t => t.name).join(", "))}` : "";
-    const u = r.usage || {};
-    wait.innerHTML = `${esc(r.answer)}
-      ${r.escalation ? `<div class="meta"><span class="pill warn">Escalated</span> ticket ${esc(r.escalation.ticket_id || r.escalation.id || "")}</div>` : ""}
-      <div class="meta"><span class="pill ${STATUS_PILL[r.status] || ""}">${esc(r.status)}</span>
-        ${g.outcome ? " · " + esc(g.outcome) : ""}${r.confidence != null ? " · confidence " + r.confidence : ""}${pii}${tools}</div>
-      ${src ? `<div class="meta">Sources: ${src}</div>` : ""}
-      <div class="meta">${u.total_tokens != null ? `Tokens ${u.total_tokens} (prompt ${u.prompt_tokens}, completion ${u.completion_tokens})` : "No model call"}
-        ${r.latency_ms ? " · " + r.latency_ms + " ms" : ""}</div>
-      ${r.disclaimer ? `<div class="meta"><i>${esc(r.disclaimer)}</i></div>` : ""}`;
-  } catch (e) { wait.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
-});
-$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("b-ask").click(); } });
+/* ============================================================ pages */
+const PAGES = {};
 
-// ---------- admin ----------
-async function loadAdmin() {
-  loadDocs(); loadAudit();
-  api("GET", "/ai/vector-stats").then(v => $("vec").innerHTML = `<p>Collection <b>${esc(v.collection)}</b> · <b>${esc(v.points_count)}</b> chunks</p>
-    <table>${Object.entries(v.chunks_per_document || {}).map(([d, n]) => `<tr><td>${esc(d)}</td><td class="num">${n}</td></tr>`).join("")}</table>`)
-    .catch(e => $("vec").textContent = e.message);
-  api("GET", "/ai/usage").then(u => { const c = u.estimated_cost_usd || {}, a = u.average_tokens_per_question || {};
-    $("usage").innerHTML = `<p>Estimated cost: <b>USD ${esc(c.per_1000_questions)}</b> per 1,000 questions</p>
-      <pre>${esc(JSON.stringify({model_calls: u.model_calls_measured, average: a, by_endpoint: u.by_endpoint}, null, 2))}</pre>`; })
-    .catch(e => $("usage").textContent = e.message);
-  api("GET", "/ai/escalations").then(es => { const list = Array.isArray(es) ? es : (es.escalations || []);
-    $("e-body").innerHTML = list.length ? list.slice(0, 20).map(x => `<tr><td>${esc(x.ticket_id || x.id)}</td><td>${when(x.created_at || x.timestamp)}</td>
-      <td>${esc(x.reason)}</td><td>${esc(x.question_masked || "")}</td></tr>`).join("") : `<tr><td colspan="4" class="muted">None.</td></tr>`; })
-    .catch(e => $("e-body").innerHTML = `<tr><td colspan="4">${esc(e.message)}</td></tr>`);
-  api("GET", "/health/services").then(h => $("health").innerHTML = Object.entries(h.services || {}).map(([k, v]) =>
-    `<span class="pill ${(v.status || v) === "ok" ? "ok" : "bad"}" style="margin:2px">${esc(k)}: ${esc(v.status || v)}</span>`).join(" "))
-    .catch(e => $("health").textContent = e.message);
-}
-async function loadDocs() {
-  try { const d = await api("GET", "/documents");
-    $("d-body").innerHTML = d.documents.length ? d.documents.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${esc(x.size)}</td>
-      <td>${when(x.upload_date || x.last_modified)}</td>
-      <td><button class="btn danger" onclick="delDoc('${esc(x.name)}')">Delete</button></td></tr>`).join("")
-      : `<tr><td colspan="4" class="muted">Container is empty.</td></tr>`;
-  } catch (e) { show("m-doc", e.message); }
-}
-async function delDoc(name) {
-  if (!confirm(`Delete ${name} from Blob storage? Run ingestion afterwards to remove its chunks.`)) return;
-  try { await api("DELETE", "/documents/" + encodeURIComponent(name)); show("m-doc", `${name} deleted. Run ingestion to update the vector DB.`, true); loadDocs(); }
-  catch (e) { show("m-doc", e.message); }
-}
-$("b-up").onclick = () => busy($("b-up"), async () => {
-  const f = $("d-file").files[0]; if (!f) return show("m-doc", "Choose a file first.");
-  const fd = new FormData(); fd.append("file", f);
-  try { const r = await api("POST", "/documents", fd, true); show("m-doc", `Uploaded ${r.name} to ${r.blob_path}. Now run ingestion.`, true); loadDocs(); }
-  catch (e) { show("m-doc", e.message); }
-});
-$("b-ingest").onclick = () => busy($("b-ingest"), async () => {
-  show("m-doc", "Ingesting (read from Blob → chunk → embed → upsert)...", true);
-  try { const r = await api("POST", "/ai/ingest", {});
-    show("m-doc", `Ingestion ${r.status}: ${JSON.stringify(r.summary)} · ${r.total_chunks_in_collection} chunks in collection · ${r.embedding_tokens} embedding tokens · ${r.duration_ms} ms`, true);
-    loadAdmin(); } catch (e) { show("m-doc", e.message); }
-});
-async function loadAudit() {
-  try { const a = await api("GET", "/ai/audit?limit=25");
-    $("a-body").innerHTML = a.map(x => `<tr><td>${when(x.timestamp)}</td><td>${esc((x.user_id || "").slice(0, 8))}</td><td>${esc(x.endpoint)}</td>
-      <td><span class="pill ${/BLOCK|REFUSED|REJECT|RATE/.test(x.guardrail_outcome) ? "bad" : ""}">${esc(x.guardrail_outcome)}</span></td>
-      <td>${esc(x.question_masked || "")}</td><td class="num">${esc(x.total_tokens ?? "")}</td></tr>`).join("");
-  } catch (e) { $("a-body").innerHTML = `<tr><td colspan="6">${esc(e.message)}</td></tr>`; }
-}
-$("b-audit").onclick = loadAudit;
+PAGES.dashboard = async c => {
+  const hour = new Date().getHours();
+  const hello = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const first = profile ? profile.full_name.split(" ")[0] : (isAdmin() ? "Admin" : "");
+  const total = accounts.reduce((s, a) => s + Number(a.balance), 0);
+  c.innerHTML = head(`${hello}${first ? ", " + first : ""}`, "Here is an overview of your money today.",
+      `<button class="btn" data-a="transfer">${ic("swap")}Transfer</button>`) + `
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="panel stat"><div class="k">${ic("wallet")}Total balance</div><div class="v num">${inr(total)}</div><div class="s">across ${accounts.length} account${accounts.length === 1 ? "" : "s"}</div></div>
+      <div class="panel stat"><div class="k">${ic("down")}Money in (recent)</div><div class="v num" id="st-in">—</div><div class="s">last 20 transactions</div></div>
+      <div class="panel stat"><div class="k">${ic("up")}Money out (recent)</div><div class="v num" id="st-out">—</div><div class="s">last 20 transactions</div></div>
+    </div>
+    <div class="panel" style="margin-bottom:20px"><div class="panel-h"><h3>Your accounts</h3><span class="sub">Click a card to see its transactions</span></div>
+      <div class="panel-b"><div class="accounts" id="cards"></div></div></div>
+    <div class="split">
+      <div class="panel"><div class="panel-h"><h3>Recent activity</h3><button class="btn secondary sm" onclick="go('activity')">View all</button></div><div id="recent"></div></div>
+      <div class="stack">
+        <div class="panel"><div class="panel-h"><h3>Quick actions</h3></div><div class="panel-b"><div class="quick" style="grid-template-columns:1fr 1fr">
+          <button class="qa" data-a="deposit"><div class="ic">${ic("down")}</div><b>Deposit</b><span>Add money</span></button>
+          <button class="qa" data-a="withdraw"><div class="ic">${ic("up")}</div><b>Withdraw</b><span>Take cash out</span></button>
+          <button class="qa" data-a="transfer"><div class="ic">${ic("swap")}</div><b>Transfer</b><span>Send money</span></button>
+          <button class="qa" data-a="assistant"><div class="ic">${ic("sparkle")}</div><b>Ask AI</b><span>Fees, policies</span></button>
+        </div></div></div>
+      </div>
+    </div>`;
+  c.querySelectorAll("[data-a]").forEach(b => b.onclick = () => ({deposit: () => cashModal("deposit"), withdraw: () => cashModal("withdraw"),
+    transfer: () => transferModal(), assistant: () => go("assistant")})[b.dataset.a]());
+  $("#cards").innerHTML = accounts.map(a => `<div class="acard ${esc(a.type)}" data-acc="${esc(a.account_id)}">
+      <div class="t">${a.type === "SAVINGS" ? "Savings account" : "Current account"}</div>
+      <div class="b num">${inr(a.balance)}</div>
+      <div class="n"><span class="num">${esc(grp(a.account_number))}</span><button class="copy" data-copy="${esc(a.account_number)}">Copy</button></div></div>`).join("")
+    + (isAdmin() ? "" : `<div class="acard add" id="add-acc">${ic("plus")}<b>Open new account</b></div>`);
+  $("#cards").querySelectorAll("[data-acc]").forEach(el => el.onclick = e => {
+    if (e.target.dataset.copy) { e.stopPropagation(); navigator.clipboard?.writeText(e.target.dataset.copy); toast("Account number copied"); return; }
+    sessionStorage.setItem("stmtAcc", el.dataset.acc); go("activity");
+  });
+  const add = $("#add-acc"); if (add) add.onclick = openAccountModal;
+  if (!accounts.length) { $("#recent").innerHTML = emptyState("wallet", isAdmin() ? "Administrators do not hold accounts." : "No accounts yet. Open one to get started."); return; }
+  $("#recent").innerHTML = emptyState("refresh", "Loading…");
+  const tx = await allRecent(20);
+  const sum = (f) => tx.filter(f).reduce((s, t) => s + Math.abs(Number(t.amount)), 0);
+  $("#st-in").textContent = inr(sum(t => ["DEPOSIT", "TRANSFER_IN"].includes(t.type)));
+  $("#st-out").textContent = inr(sum(t => !["DEPOSIT", "TRANSFER_IN"].includes(t.type)));
+  $("#recent").innerHTML = tx.length ? `<table><tbody>${tx.slice(0, 6).map(t => txRow(t, accounts.length > 1)).join("")}</tbody></table>`
+    : emptyState("list", "No transactions yet. Try a deposit.");
+};
 
-if (token) start().catch(() => logout());
+PAGES.activity = async c => {
+  if (!accounts.length) { c.innerHTML = head("Transactions") + `<div class="panel">${emptyState("wallet", "Open an account to see transactions here.")}</div>`; return; }
+  const sel = sessionStorage.getItem("stmtAcc") || accounts[0].account_id;
+  c.innerHTML = head("Transactions", "Statement with running balance, newest first.",
+      `<button class="btn secondary" data-a="deposit">${ic("down")}Deposit</button><button class="btn" data-a="transfer">${ic("swap")}Transfer</button>`) + `
+    <div class="panel"><div class="panel-h"><div class="filters">
+        <div class="field"><label>Account</label><select id="f-acc">${accOptions(sel)}</select></div>
+        <div class="field"><label>From</label><input type="date" id="f-from"></div>
+        <div class="field"><label>To</label><input type="date" id="f-to"></div>
+        <button class="btn secondary" id="f-clear">Clear dates</button></div>
+        <div style="text-align:right"><div class="sub">Current balance</div><div style="font-size:20px;font-weight:650" class="num" id="f-bal"></div></div></div>
+      <div id="stmt"></div></div>`;
+  c.querySelector("[data-a=deposit]").onclick = () => cashModal("deposit", $("#f-acc").value);
+  c.querySelector("[data-a=transfer]").onclick = () => transferModal($("#f-acc").value);
+  const load = async () => {
+    sessionStorage.setItem("stmtAcc", $("#f-acc").value);
+    const q = []; if ($("#f-from").value) q.push("from=" + $("#f-from").value); if ($("#f-to").value) q.push("to=" + $("#f-to").value);
+    $("#stmt").innerHTML = emptyState("refresh", "Loading…");
+    try {
+      const s = await api("GET", `/accounts/${$("#f-acc").value}/statement` + (q.length ? "?" + q.join("&") : ""));
+      $("#f-bal").textContent = inr(s.current_balance);
+      $("#stmt").innerHTML = s.transactions.length ? `<table><thead><tr><th>Transaction</th><th>Date</th><th class="r">Amount</th><th class="r">Balance</th></tr></thead>
+        <tbody>${s.transactions.map(t => txRow(t)).join("")}</tbody></table>` : emptyState("list", "No transactions in this period.");
+    } catch (e) { $("#stmt").innerHTML = emptyState("alert", esc(e.message)); }
+  };
+  ["f-acc", "f-from", "f-to"].forEach(id => $("#" + id).onchange = load);
+  $("#f-clear").onclick = () => { $("#f-from").value = ""; $("#f-to").value = ""; load(); };
+  load();
+};
+
+const SUGGEST = [
+  ["Accounts", "What is the minimum balance for a savings account?"],
+  ["Fees", "How much is the cheque bounce charge?"],
+  ["Cards", "How many days do I have to dispute a card transaction?"],
+  ["Loans", "Am I eligible for a personal loan with a salary of 30,000?"],
+  ["Privacy", "How long does the bank keep my data?"],
+  ["My money", "Explain my last three transactions"],
+];
+let chatLog = [];
+PAGES.assistant = c => {
+  c.innerHTML = head("AI Assistant", "Answers come only from the bank's approved policy documents, with sources. Not financial advice.") + `
+    <div class="chat-wrap">
+      <div class="panel chat-panel">
+        <div class="chat" id="chat"></div>
+        <div class="ctx">${ic("wallet")}<span>Use account for transaction questions:</span>
+          <select id="q-acc"><option value="">None</option>${accounts.map(a => `<option value="${esc(a.account_id)}">${esc(grp(a.account_number))}</option>`).join("")}</select></div>
+        <div class="composer"><textarea id="q" rows="1" placeholder="Ask about fees, accounts, cards, loans or your transactions…" maxlength="2000"></textarea>
+          <button class="btn" id="send" title="Send">${ic("send")}</button></div>
+      </div>
+      <div class="stack" style="align-content:start">
+        <div class="panel"><div class="panel-h"><h3>Try asking</h3></div><div class="panel-b chips">
+          ${SUGGEST.map(([k, q]) => `<button class="chip" data-q="${esc(q)}"><small>${esc(k)}</small>${esc(q)}</button>`).join("")}</div></div>
+        <div class="panel"><div class="panel-b" style="font-size:13px;color:var(--muted)">
+          <div style="display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600;margin-bottom:6px">${ic("shield")}How your data is protected</div>
+          Card numbers, phone numbers and IDs are masked before anything is sent to the model. The assistant cannot move money and only sees your own accounts. Type <i>"talk to a human"</i> any time.</div></div>
+      </div>
+    </div>`;
+  const chat = $("#chat");
+  if (accounts.length === 1) $("#q-acc").value = accounts[0].account_id;
+  if (!chatLog.length) chat.innerHTML = `<div class="welcome"><div class="big">${ic("sparkle")}</div><h3>How can I help today?</h3>
+    I can explain the bank's fees, account rules, card disputes, loan eligibility and privacy policy, or walk you through your recent transactions.</div>`;
+  else chatLog.forEach(h => chat.insertAdjacentHTML("beforeend", h));
+  chat.scrollTop = chat.scrollHeight;
+  const ta = $("#q");
+  ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; };
+  ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } };
+  $("#send").onclick = ask;
+  c.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { ta.value = b.dataset.q; ask(); });
+
+  function push(html) { const w = $(".welcome", chat); if (w) w.remove(); chatLog.push(html); chat.insertAdjacentHTML("beforeend", html); chat.scrollTop = chat.scrollHeight; }
+  async function ask() {
+    const question = ta.value.trim(); if (!question || $("#send").disabled) return;
+    ta.value = ""; ta.oninput();
+    push(`<div class="msg-row me"><div class="avatar">${esc(initials(profile ? profile.full_name : me.email))}</div><div class="bubble">${esc(question)}</div></div>`);
+    chat.insertAdjacentHTML("beforeend", `<div class="msg-row ai" id="typing"><div class="avatar">${ic("sparkle")}</div><div class="bubble typing"><span></span><span></span><span></span></div></div>`);
+    chat.scrollTop = chat.scrollHeight;
+    $("#send").disabled = true;
+    try {
+      const body = {question};
+      const acc = $("#q-acc").value;
+      if (acc && /transaction|spend|spent|payment|money|account|balance|statement|last|recent/i.test(question)) body.account_id = acc;
+      const r = await api("POST", "/ai/chat", body);
+      push(renderAnswer(r));
+    } catch (e) {
+      push(`<div class="msg-row ai"><div class="avatar">${ic("sparkle")}</div><div class="bubble blocked">${esc(e.status === 429 ? "You're sending questions quickly. Please wait a minute and try again." : e.message)}</div></div>`);
+    } finally { $("#typing")?.remove(); $("#send").disabled = false; ta.focus(); }
+  }
+};
+function renderAnswer(r) {
+  const g = r.guardrails || {}, u = r.usage || {};
+  const cls = {blocked: "blocked", refused: "blocked", filtered: "blocked", not_found: "notfound"}[r.status] || "";
+  const STATUS = {answered: ["ok", "Answered from documents"], not_found: ["warn", "Not in the bank's documents"], blocked: ["bad", "Blocked by safety check"],
+    refused: ["bad", "Outside what I can do"], escalated: ["warn", "Passed to a human"], filtered: ["bad", "Filtered"]};
+  const [sc, sl] = STATUS[r.status] || ["", r.status];
+  const badges = [`<span class="badge ${sc}"><span class="dot"></span>${esc(sl)}</span>`];
+  if (r.confidence != null && r.status === "answered") badges.push(`<span class="badge">Confidence ${Math.round(r.confidence * 100)}%</span>`);
+  const pii = g.pii_masked ? Object.entries(g.pii_masked) : [];
+  if (pii.length) badges.push(`<span class="badge brand">${ic("shield")}Masked ${esc(pii.map(([k, n]) => n + " " + k.toLowerCase()).join(", "))}</span>`);
+  if ((r.tool_calls || []).length) badges.push(`<span class="badge brand">Looked up your transactions</span>`);
+  if (r.escalation) badges.push(`<span class="badge warn">${ic("ticket")}Ticket ${esc(r.escalation.ticket_id)}</span>`);
+  const src = (r.sources || []).map(s => `<span class="src">${ic("file")}${esc(s.document)} <em>p.${esc(s.page)}</em></span>`).join("");
+  const tech = {status: r.status, guardrail: g.outcome, masked_question: g.masked_question, grounding: g.grounding,
+    tokens: u.total_tokens != null ? {prompt: u.prompt_tokens, completion: u.completion_tokens, embedding: u.embedding_tokens} : "no model call",
+    latency_ms: r.latency_ms, model: r.model && r.model.deployment, prompt: r.model && r.model.prompt_template,
+    retrieval: r.retrieval && (r.retrieval.hits || []).map(h => `${h.document} p.${h.page} score ${h.score}${h.passed_threshold ? "" : " (below threshold)"}`),
+    tool_calls: r.tool_calls, correlation_id: r.correlation_id};
+  return `<div class="msg-row ai"><div class="avatar">${ic("sparkle")}</div><div>
+    <div class="bubble ${cls}">${esc(r.answer)}</div>
+    <div class="meta-row">${badges.join("")}</div>
+    ${src ? `<div class="meta-row">${src}</div>` : ""}
+    ${r.disclaimer ? `<div class="fine">${esc(r.disclaimer)}</div>` : ""}
+    <details class="tech"><summary>Technical details</summary><pre>${esc(JSON.stringify(tech, null, 2))}</pre></details>
+  </div></div>`;
+}
+
+const NOTIF_ICON = {"transfer.completed": "swap", "user.login": "user", "account.opened": "wallet", "deposit.completed": "down", "withdrawal.completed": "up"};
+PAGES.notifications = async c => {
+  c.innerHTML = head("Notifications", "Delivered asynchronously from banking events.", `<button class="btn secondary" id="n-r">${ic("refresh")}Refresh</button>`)
+    + `<div class="panel" id="n-list">${emptyState("refresh", "Loading…")}</div>`;
+  const load = async () => {
+    try {
+      const n = await api("GET", "/notifications");
+      $("#n-list").innerHTML = n.length ? n.map(x => `<div class="notif"><div class="ic">${ic(NOTIF_ICON[x.type] || "bell")}</div>
+        <div><div class="m">${esc(x.message)}</div><div class="t">${fmtDate(x.created_at)} · <span class="mono">${esc(x.type)}</span></div></div></div>`).join("")
+        : emptyState("bell", "You're all caught up.");
+    } catch (e) { $("#n-list").innerHTML = emptyState("alert", esc(e.message)); }
+  };
+  $("#n-r").onclick = load; load();
+};
+
+PAGES.profile = c => {
+  if (isAdmin() && !profile) { c.innerHTML = head("Profile") + `<div class="panel panel-b"><b>${esc(me.email)}</b><div style="color:var(--muted)">Administrator account. Administrators manage documents and monitor the AI assistant; they do not hold customer accounts.</div></div>`; return; }
+  if (profile) {
+    c.innerHTML = head("Profile", "Your customer details.") + `<div class="grid2">
+      <div class="panel"><div class="panel-b" style="display:flex;gap:16px;align-items:center">
+        <div class="avatar" style="width:56px;height:56px;font-size:20px">${esc(initials(profile.full_name))}</div>
+        <div><div style="font-size:18px;font-weight:650">${esc(profile.full_name)}</div><div style="color:var(--muted)">${esc(me.email)}</div>
+        <div style="margin-top:6px"><span class="badge ${profile.kyc_status === "VERIFIED" ? "ok" : "warn"}"><span class="dot"></span>KYC ${esc(profile.kyc_status)}</span></div></div></div></div>
+      <div class="panel"><div class="panel-b kv"><span>Date of birth</span><b>${fmtDay(profile.date_of_birth)}</b>
+        <span>Phone</span><b>${esc(profile.phone || "—")}</b><span>Address</span><b>${esc(profile.address || "—")}</b>
+        <span>Customer since</span><b>${fmtDay(profile.created_at)}</b></div></div></div>`;
+    return;
+  }
+  c.innerHTML = head("Complete your profile", "We need a few details before you can open an account.") + `
+    <div class="panel" style="max-width:560px"><form class="panel-b" id="pf">
+      <div class="field"><label>Full name</label><input name="full_name" required maxlength="120" placeholder="As on your ID"></div>
+      <div class="grid2" style="gap:14px"><div class="field"><label>Date of birth</label><input name="date_of_birth" type="date" required></div>
+        <div class="field"><label>Phone <span style="color:var(--faint);font-weight:400">(optional)</span></label><input name="phone" placeholder="+91 98765 43210"></div></div>
+      <div class="field"><label>Address</label><input name="address" required maxlength="300"></div>
+      <button class="btn block" type="submit">Save and continue</button><div class="err-text" id="pf-err"></div></form></div>`;
+  $("#pf").onsubmit = e => {
+    e.preventDefault();
+    busy($("#pf button"), async () => {
+      const f = new FormData($("#pf"));
+      try {
+        profile = await api("POST", "/customers", {full_name: f.get("full_name"), date_of_birth: f.get("date_of_birth"), phone: f.get("phone") || null, address: f.get("address")});
+        $("#me-name").textContent = profile.full_name; $("#me-av").textContent = initials(profile.full_name);
+        toast("Profile saved"); go("dashboard"); setTimeout(openAccountModal, 250);
+      } catch (err) { $("#pf-err").textContent = err.message; }
+    });
+  };
+};
+
+/* ---------- admin ---------- */
+PAGES.documents = async c => {
+  c.innerHTML = head("Policy documents", "Stored in Azure Blob Storage (container <span class='mono'>bank-policies</span>). The assistant answers only from these.",
+      `<button class="btn" id="ing">${ic("refresh")}Run ingestion</button>`) + `
+    <div class="split">
+      <div class="panel"><div class="panel-h"><h3>Documents in Blob</h3><span class="sub" id="d-count"></span></div><div id="d-list">${emptyState("refresh", "Loading…")}</div></div>
+      <div class="stack" style="align-content:start">
+        <div class="panel"><div class="panel-h"><h3>Upload</h3></div><div class="panel-b">
+          <label class="drop" id="drop">${ic("upload")}<div><b>Choose a file</b> or drag it here</div><div class="fine" style="margin-top:4px">PDF, DOCX or TXT</div>
+          <input type="file" id="d-file" accept=".pdf,.docx,.txt" class="hidden"></label>
+          <div class="fine">After uploading, run ingestion so the assistant can use it.</div></div></div>
+        <div class="panel"><div class="panel-h"><h3>Vector database</h3><span class="sub">Qdrant</span></div><div class="panel-b" id="vec">${emptyState("refresh", "Loading…")}</div></div>
+        <div class="panel hidden" id="ing-panel"><div class="panel-h"><h3>Last ingestion</h3></div><div class="panel-b" id="ing-res"></div></div>
+      </div></div>`;
+  const loadDocs = async () => {
+    try {
+      const d = await api("GET", "/documents");
+      $("#d-count").textContent = d.count + " file" + (d.count === 1 ? "" : "s");
+      $("#d-list").innerHTML = d.documents.length ? `<table><thead><tr><th>Name</th><th class="r">Size</th><th>Uploaded</th><th></th></tr></thead><tbody>
+        ${d.documents.map(x => `<tr><td><div class="tx"><div class="ic" style="background:var(--brand-soft);color:var(--brand);border-radius:8px">${ic("file")}</div><b>${esc(x.name)}</b></div></td>
+          <td class="r num">${(x.size / 1024).toFixed(1)} KB</td><td>${fmtDate(x.upload_date || x.last_modified)}</td>
+          <td class="r"><button class="btn danger sm" data-del="${esc(x.name)}">Delete</button></td></tr>`).join("")}</tbody></table>`
+        : emptyState("file", "The container is empty. Upload a policy document.");
+      $("#d-list").querySelectorAll("[data-del]").forEach(b => b.onclick = () => modal("Delete document?", b.dataset.del,
+        `<div style="color:var(--muted)">The file is removed from Azure Blob Storage. Run ingestion afterwards to remove its chunks from the vector database.</div>`,
+        async () => { await api("DELETE", "/documents/" + encodeURIComponent(b.dataset.del)); toast(b.dataset.del + " deleted"); loadDocs(); }, "Delete"));
+    } catch (e) { $("#d-list").innerHTML = emptyState("alert", esc(e.message)); }
+  };
+  const loadVec = async () => {
+    try {
+      const v = await api("GET", "/ai/vector-stats");
+      const per = Object.entries(v.chunks_per_document || {}), max = Math.max(1, ...per.map(p => p[1]));
+      $("#vec").innerHTML = `<div class="kv" style="margin-bottom:14px"><span>Collection</span><b class="mono">${esc(v.collection)}</b>
+        <span>Chunks</span><b>${esc(v.points_count)}</b><span>Vector size</span><b>${esc(v.vector_size)} · ${esc(v.distance)}</b></div>
+        ${per.map(([d, n]) => `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span class="trunc">${esc(d)}</span><b>${n}</b></div>
+          <div class="bar"><div style="width:${n / max * 100}%"></div></div></div>`).join("")}`;
+    } catch (e) { $("#vec").innerHTML = emptyState("alert", esc(e.message)); }
+  };
+  const upload = f => busy($("#ing"), async () => {
+    const fd = new FormData(); fd.append("file", f);
+    try { const r = await api("POST", "/documents", fd, true); toast(`Uploaded ${r.name}. Run ingestion to index it.`); loadDocs(); }
+    catch (e) { toast(e.message, false); }
+  });
+  const drop = $("#drop");
+  $("#d-file").onchange = e => { if (e.target.files[0]) upload(e.target.files[0]); e.target.value = ""; };
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); };
+  $("#ing").dataset.busy = "Ingesting…";
+  $("#ing").onclick = () => busy($("#ing"), async () => {
+    try {
+      const r = await api("POST", "/ai/ingest", {});
+      const s = r.summary || {};
+      $("#ing-panel").classList.remove("hidden");
+      $("#ing-res").innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+          <span class="badge ok">${s.new || 0} new</span><span class="badge brand">${s.updated || 0} updated</span>
+          <span class="badge">${s.unchanged || 0} unchanged</span><span class="badge bad">${s.removed || 0} removed</span></div>
+        <div class="kv"><span>Chunks in collection</span><b>${esc(r.total_chunks_in_collection)}</b><span>Embedding tokens</span><b>${esc(r.embedding_tokens)}</b>
+        <span>Duration</span><b>${(r.duration_ms / 1000).toFixed(1)} s</b></div>`;
+      toast("Ingestion complete"); loadVec();
+    } catch (e) { toast(e.message, false); }
+  });
+  loadDocs(); loadVec();
+};
+
+const OUTCOME_CLS = o => /BLOCK|REFUSED|REJECT|FILTER|ERROR/.test(o) ? "bad" : /ESCALAT|NOT_FOUND|RATE/.test(o) ? "warn" : /ALLOWED/.test(o) ? "ok" : "";
+PAGES.insights = async c => {
+  c.innerHTML = head("AI usage & audit", "Token usage, estimated cost, guardrail outcomes and the per-request audit trail.",
+      `<button class="btn secondary" id="in-r">${ic("refresh")}Refresh</button>`) + `
+    <div class="grid3" style="margin-bottom:20px" id="tiles"></div>
+    <div class="grid2" style="margin-bottom:20px">
+      <div class="panel"><div class="panel-h"><h3>Guardrail outcomes</h3></div><div class="panel-b" id="outcomes"></div></div>
+      <div class="panel"><div class="panel-h"><h3>Human escalations</h3><span class="sub" id="esc-n"></span></div><div id="esc" style="max-height:720px;overflow:auto"></div></div>
+    </div>
+    <div class="panel"><div class="panel-h"><h3>Audit log</h3><span class="sub">latest 40 requests · questions stored masked</span></div><div id="audit" style="overflow:auto"></div></div>`;
+  const load = async () => {
+    try {
+      const u = await api("GET", "/ai/usage"), a = u.average_tokens_per_question || {}, cost = u.estimated_cost_usd || {};
+      $("#tiles").innerHTML = `
+        <div class="panel stat"><div class="k">${ic("chart")}Cost per 1,000 questions</div><div class="v num">$${Number(cost.per_1000_questions || 0).toFixed(3)}</div><div class="s">${esc(u.model_calls_measured)} model calls measured</div></div>
+        <div class="panel stat"><div class="k">${ic("db")}Average tokens per question</div><div class="v num">${Math.round(a.total_chat || 0).toLocaleString()}</div><div class="s">prompt ${Math.round(a.prompt || 0)} · completion ${Math.round(a.completion || 0)} · embedding ${Math.round(a.embedding || 0)}</div></div>
+        <div class="panel stat"><div class="k">${ic("pulse")}Average latency</div><div class="v num">${((u.average_latency_ms || 0) / 1000).toFixed(1)} s</div><div class="s">per answered question</div></div>`;
+      const oc = Object.entries(u.guardrail_outcomes || {}).sort((x, y) => y[1] - x[1]), max = Math.max(1, ...oc.map(o => o[1]));
+      $("#outcomes").innerHTML = oc.map(([k, n]) => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px">
+        <span class="badge ${OUTCOME_CLS(k)}">${esc(k)}</span><b class="num">${n}</b></div><div class="bar" style="margin-top:5px"><div style="width:${n / max * 100}%;background:${
+        {bad: "var(--bad)", warn: "#f79009", ok: "var(--ok)"}[OUTCOME_CLS(k)] || "var(--brand)"}"></div></div></div>`).join("") || emptyState("chart", "No AI requests yet.");
+    } catch (e) { $("#tiles").innerHTML = `<div class="panel">${emptyState("alert", esc(e.message))}</div>`; }
+    try {
+      const es = await api("GET", "/ai/escalations"), list = Array.isArray(es) ? es : (es.escalations || []);
+      $("#esc-n").textContent = list.length + " ticket" + (list.length === 1 ? "" : "s");
+      $("#esc").innerHTML = list.length ? `<table><tbody>${list.slice(0, 30).map(x => `<tr><td style="white-space:nowrap"><b class="mono">${esc(x.id)}</b><div style="font-size:12px;color:var(--muted)">${fmtDate(x.created_at)}</div></td>
+        <td><div>${esc(x.reason)}</div><div style="font-size:12px;color:var(--muted);max-width:220px" class="trunc">${esc(x.question_masked || "")}</div></td>
+        <td><span class="badge ${x.status === "OPEN" ? "warn" : ""}">${esc(x.status)}</span></td></tr>`).join("")}</tbody></table>` : emptyState("ticket", "No escalations.");
+    } catch (e) { $("#esc").innerHTML = emptyState("alert", esc(e.message)); }
+    try {
+      const a = await api("GET", "/ai/audit?limit=40");
+      $("#audit").innerHTML = a.length ? `<table class="compact"><thead><tr><th>Time</th><th>User</th><th>Endpoint</th><th>Outcome</th><th>Question (masked)</th><th class="r">Tokens</th><th class="r">Latency</th></tr></thead><tbody>
+        ${a.map(x => `<tr><td class="num" style="white-space:nowrap">${fmtDate(x.timestamp)}</td><td class="mono" style="white-space:nowrap">${esc((x.user_id || "").slice(0, 8))}</td>
+          <td class="mono" style="white-space:nowrap">${esc(x.endpoint)}</td><td><span class="badge ${OUTCOME_CLS(x.guardrail_outcome || "")}">${esc(x.guardrail_outcome)}</span></td>
+          <td><div class="trunc" title="${esc(x.question_masked || "")}">${esc(x.question_masked || "")}</div></td>
+          <td class="r num">${x.total_tokens ? esc(x.total_tokens) : "—"}</td><td class="r num">${x.latency_ms ? (x.latency_ms / 1000).toFixed(1) + " s" : "—"}</td></tr>`).join("")}</tbody></table>`
+        : emptyState("list", "No audit entries yet.");
+    } catch (e) { $("#audit").innerHTML = emptyState("alert", esc(e.message)); }
+  };
+  $("#in-r").onclick = load; load();
+};
+
+PAGES.health = async c => {
+  c.innerHTML = head("System health", "Live status of every microservice behind the gateway.", `<button class="btn secondary" id="h-r">${ic("refresh")}Refresh</button>`) + `
+    <div class="grid2"><div class="panel"><div class="panel-h"><h3>Services</h3><span class="sub" id="h-ov"></span></div><div class="panel-b" id="h-list">${emptyState("refresh", "Checking…")}</div></div>
+      <div class="panel"><div class="panel-h"><h3>AI configuration</h3><span class="sub">from experiments E1–E5</span></div><div class="panel-b" id="cfg"></div></div></div>`;
+  const load = async () => {
+    try {
+      const h = await api("GET", "/health/services"), s = Object.entries(h.services || {});
+      $("#h-ov").innerHTML = `<span class="badge ${h.status === "ok" ? "ok" : "bad"}"><span class="dot"></span>${h.status === "ok" ? "All systems operational" : "Degraded"}</span>`;
+      $("#h-list").innerHTML = s.map(([k, v]) => { const st = typeof v === "object" ? v.status : v;
+        return `<div class="svc"><div style="display:flex;gap:10px;align-items:center">${ic("pulse")}<b>${esc(k)}-service</b></div>
+          <span class="badge ${st === "ok" ? "ok" : "bad"}"><span class="dot"></span>${esc(st)}</span></div>`; }).join("");
+    } catch (e) { $("#h-list").innerHTML = emptyState("alert", esc(e.message)); }
+    try {
+      const cfg = await api("GET", "/ai/config"), st = cfg.settings || {};
+      const rows = [["Chat model", st.chat_deployment], ["Embedding model", st.embedding_deployment], ["Prompt version", st.rag_prompt_version],
+        ["Chunk size / overlap", `${st.chunk_size_tokens} / ${st.chunk_overlap_tokens} tokens`], ["Top-k", st.top_k], ["Similarity threshold", st.similarity_threshold],
+        ["Reasoning effort", st.reasoning_effort], ["Max output tokens", st.max_output_tokens],
+        ["Params the model rejects", (cfg.learned_unsupported_params || []).join(", ") || "—"]];
+      $("#cfg").innerHTML = `<div class="kv">${rows.map(([k, v]) => `<span>${esc(k)}</span><b class="mono">${esc(v)}</b>`).join("")}</div>`;
+    } catch (e) { $("#cfg").innerHTML = emptyState("alert", esc(e.message)); }
+  };
+  $("#h-r").onclick = load; load();
+};
+
+/* ============================================================ start */
+if (token) boot().catch(() => { sessionStorage.removeItem("token"); token = null; $("#auth").classList.remove("hidden"); });
+else $("#auth").classList.remove("hidden");
 </script>
 </body>
 </html>
