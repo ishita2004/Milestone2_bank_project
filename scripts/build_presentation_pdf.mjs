@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..").split("\\").join("/");
 const PROJ = ROOT + "/docs/presentation/project";
-const SHOTS = "file:///" + ROOT + "/docs/evidence/screenshots/";
-const OUT_PDF = process.argv[2] || ROOT + "/docs/presentation.pdf";
+const SHOTS = "file:///" + ROOT + "/output/screenshots/";
+const OUT_PDF = process.argv[2] || ROOT + "/output/presentation.pdf";
 const DIR = mkdtempSync(tmpdir() + "/deck-pdf-").split("\\").join("/");
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 

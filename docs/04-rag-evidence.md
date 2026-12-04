@@ -21,7 +21,7 @@
 
 | Evidence required by the brief | File |
 |---|---|
-| Blob container contents | `docs/evidence/blob-documents.json` + screenshot of the container in the Azure portal (`docs/evidence/blob-container.png`) |
+| Blob container contents | `docs/evidence/blob-documents.json` + screenshot of the container in the Azure portal (`output/screenshots/blob-container.png`) |
 | Ingestion logs | `docs/evidence/ingestion-report.json`; container logs: `docker compose logs ai-assistant-service \| findstr "document ingested"` |
 | Vector DB collection with chunk count | `docs/evidence/vector-db-stats.json`; Qdrant dashboard http://localhost:6333/dashboard |
 | Ten test questions with cited answers | `docs/evidence/rag-test-answers.md` (Q01-Q10) |
