@@ -140,7 +140,11 @@ class AzureOpenAIClient:
             if tools:
                 payload["tools"] = tools
             for k, v in requested.items():
-                if v is None or (k in self.unsupported and not (strict_params and k in ("temperature", "top_p"))):
+                if v is None:
+                    continue
+                if k in self.unsupported and not (strict_params and k in ("temperature", "top_p")):
+                    if k not in dropped:
+                        dropped.append(k)        # learned earlier: report it on every response
                     continue
                 payload[k] = v
             if "max_completion_tokens" in self.unsupported:
@@ -150,7 +154,7 @@ class AzureOpenAIClient:
             except _UnsupportedParam as up:
                 if strict_params and up.param in ("temperature", "top_p"):
                     raise LLMError("unsupported_parameter", 400, f"Deployment does not support '{up.param}'", {"param": up.param})
-                if up.param in dropped or up.param == "max_tokens":
+                if up.param in self.unsupported or up.param == "max_tokens":
                     raise LLMError("bad_request", 502, f"Deployment rejected parameter {up.param}")
                 self.unsupported.add(up.param)
                 dropped.append(up.param)
