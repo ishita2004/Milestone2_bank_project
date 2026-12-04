@@ -41,7 +41,8 @@ class Settings:
     chunk_size_tokens: int = field(default_factory=lambda: _i("CHUNK_SIZE_TOKENS", "300"))
     chunk_overlap_tokens: int = field(default_factory=lambda: _i("CHUNK_OVERLAP_TOKENS", "50"))
     top_k: int = field(default_factory=lambda: _i("TOP_K", "4"))
-    similarity_threshold: float = field(default_factory=lambda: _f("SIMILARITY_THRESHOLD", "0.40"))
+    similarity_threshold: float = field(default_factory=lambda: _f("SIMILARITY_THRESHOLD", "0.43"))
+    multi_query: bool = field(default_factory=lambda: os.getenv("MULTI_QUERY_RETRIEVAL", "false").lower() == "true")
 
     # Generation
     rag_prompt_version: str = field(default_factory=lambda: os.getenv("RAG_PROMPT_VERSION", "v3"))

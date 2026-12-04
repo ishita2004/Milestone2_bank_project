@@ -4,7 +4,7 @@ import pytest
 from docx import Document
 
 import tools
-from rag import ENC, chunk_pages, extract_pages
+from rag import ENC, chunk_pages, extract_pages, merge_hits, split_question
 
 
 def test_txt_page_markers():
@@ -66,3 +66,18 @@ def test_tool_executes_and_minimises(monkeypatch):
     assert trace["ownership_validated"] and trace["arguments"]["limit"] == 10
     assert result["transactions"][0]["counterparty"] == "...2222"
     assert "50222222222" not in str(result)
+
+
+def test_split_question():
+    assert split_question("What is the mark-up on overseas card payments, and how long do I have to dispute a merchant transaction?") == [
+        "What is the mark-up on overseas card payments", "how long do I have to dispute a merchant transaction"]
+    assert split_question("Am I eligible for a personal loan and what documents do I need?") == [
+        "Am I eligible for a personal loan", "what documents do I need"]
+    assert split_question("What is the minimum balance for a savings account?") == ["What is the minimum balance for a savings account?"]
+    assert split_question("Terms and conditions of savings?") == ["Terms and conditions of savings?"]   # 'and' not before a question word
+
+
+def test_merge_hits_keeps_best_score_per_chunk():
+    a = [{"chunk_id": "x", "score": 0.5}, {"chunk_id": "y", "score": 0.4}]
+    b = [{"chunk_id": "x", "score": 0.6}, {"chunk_id": "z", "score": 0.45}]
+    assert [(h["chunk_id"], h["score"]) for h in merge_hits([a, b], 5)] == [("x", 0.6), ("z", 0.45), ("y", 0.4)]

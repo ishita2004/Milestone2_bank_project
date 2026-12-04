@@ -188,6 +188,26 @@ def ingest(llm: AzureOpenAIClient, collection: str | None = None, chunk_size: in
 
 
 # ------------------------------------------------------------------ retrieval
+_SPLIT = re.compile(r"\?\s+|;\s*|,?\s+\band\s+(?=(?:what|how|when|where|which|who|why|is|are|do|does|can|could|should|will|would)\b)", re.I)
+
+
+def split_question(question: str) -> list[str]:
+    """Split a multi-part question into sub-questions for multi-query retrieval (deterministic, no LLM call)."""
+    parts = [p.strip(" ?,.;") for p in _SPLIT.split(question)]
+    parts = [p for p in parts if len(p.split()) >= 3]
+    return parts if len(parts) > 1 else [question]
+
+
+def merge_hits(results: list[list[dict]], limit: int) -> list[dict]:
+    """Union of per-query hits, keeping each chunk's best score, best first."""
+    best: dict[str, dict] = {}
+    for hits in results:
+        for h in hits:
+            if h["chunk_id"] not in best or h["score"] > best[h["chunk_id"]]["score"]:
+                best[h["chunk_id"]] = h
+    return sorted(best.values(), key=lambda h: -h["score"])[:limit]
+
+
 def retrieve(vector: list[float], collection: str, top_k: int, threshold: float) -> tuple[list[dict], list[dict]]:
     """Return (hits above threshold, all top-k hits) as dicts with score + payload."""
     if not qdrant().collection_exists(collection):

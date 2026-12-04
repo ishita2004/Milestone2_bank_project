@@ -62,6 +62,7 @@ class Experiment(BaseModel):
     max_output_tokens: int | None = Field(default=None, ge=50, le=8000)
     reasoning_effort: Literal["minimal", "low", "medium", "high"] | None = None
     strict_params: bool = False
+    multi_query: bool | None = None
 
 
 class ChatBody(BaseModel):
@@ -205,13 +206,20 @@ def answer_policy(turn: Turn, question: str, exp: Experiment | None) -> dict:
 
     context = ""
     if use_rag:
+        multi = exp.multi_query if exp and exp.multi_query is not None else settings.multi_query
+        queries = [question] + (rag.split_question(question)[0:3] if multi else [])
+        queries = list(dict.fromkeys(queries))        # full question + up to 3 sub-questions
         try:
-            vectors, emb_tokens = llm.embed([question], operation="query_embed")
+            vectors, emb_tokens = llm.embed(queries, operation="query_embed")
         except LLMError as err:
             return llm_failure(turn, err)
         turn.usage["embedding_tokens"] += emb_tokens
-        passing, all_hits = rag.retrieve(vectors[0], collection, top_k, threshold)
+        results = [rag.retrieve(v, collection, top_k, threshold) for v in vectors]
+        limit = top_k + 2 if len(queries) > 1 else top_k
+        passing = rag.merge_hits([r[0] for r in results], limit)
+        all_hits = rag.merge_hits([r[1] for r in results], limit)
         turn.retrieval = {"collection": collection, "top_k": top_k, "similarity_threshold": threshold,
+                          "queries": queries if len(queries) > 1 else None,
                           "hits": [{"document": h["document_name"], "page": h["page"], "score": h["score"],
                                     "passed_threshold": h["score"] >= threshold} for h in all_hits]}
         if not passing:
