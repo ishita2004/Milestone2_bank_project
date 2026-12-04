@@ -1,0 +1,24 @@
+NIMBUS RETAIL BANK - CARD DISPUTE AND UNAUTHORISED TRANSACTION PROCEDURE
+Document reference CD-07, effective 1 April 2026
+
+Page 1
+1. Report unauthorised transactions immediately
+If you see a card transaction you did not make, block the card at once in the mobile app (Cards > Block card) or through the 24x7 phone banking line, and report the transaction.
+
+2. Your liability for unauthorised electronic transactions
+- Reported within 3 working days of receiving the bank's alert: zero liability - the full amount is refunded.
+- Reported within 4 to 7 working days: your liability is limited to the transaction value or INR 10,000 (savings accounts) / INR 25,000 (current accounts), whichever is lower.
+- Reported after 7 working days: liability is decided under the bank's board-approved customer protection policy.
+
+Page 2
+3. Disputes about merchant transactions
+For disputes with a merchant - for example goods or services not received, a duplicate charge, or an incorrect amount - you must raise the dispute within 90 days of the transaction date. Disputes raised after 90 days cannot be taken up with the card network.
+
+4. How to raise a dispute
+Raise the dispute in the mobile app (Cards > Transactions > Dispute), through phone banking, or by submitting the card dispute form at any branch. Attach the statement extract and any merchant correspondence. For fraud above INR 50,000, a copy of the police complaint or cyber-crime report is also required.
+
+5. What happens next
+- You receive an acknowledgement with a dispute reference number within 24 hours.
+- For unauthorised transactions, a temporary (shadow) credit is given within 10 working days.
+- The bank resolves the dispute within 90 days. If it is not resolved, the temporary credit becomes permanent.
+- If you are not satisfied with the outcome, you may escalate to the bank's Principal Nodal Officer and then to the banking ombudsman.

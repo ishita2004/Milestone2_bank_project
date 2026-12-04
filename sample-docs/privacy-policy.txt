@@ -1,0 +1,25 @@
+NIMBUS RETAIL BANK - CUSTOMER PRIVACY POLICY
+Version 3.0, effective 1 April 2026
+
+Page 1
+1. Information we collect
+We collect identity and KYC information (name, date of birth, address, PAN, Aadhaar number), contact details, account and transaction data, device and log information from our digital channels, and information from credit bureaus when you apply for credit.
+
+2. Why we use it
+We use personal data only to open and operate accounts, process transactions, meet legal and regulatory obligations (including KYC and anti-money-laundering rules), prevent fraud, assess credit applications, and provide customer service. Marketing messages are sent only with your consent, which you can withdraw at any time in the app.
+
+3. Who we share it with
+We share data only with regulators and law-enforcement agencies when required by law, credit information companies, payment networks and service providers who process data on our behalf under contract. Nimbus Retail Bank does not sell customer data.
+
+Page 2
+4. How long we keep it
+KYC records and transaction records are kept for 8 years after the account is closed or the business relationship ends, as required by anti-money-laundering regulations. Call recordings are kept for 2 years. Marketing preferences are deleted within 30 days of a withdrawal of consent.
+
+5. Your rights
+You may ask to access the personal data we hold about you, to correct inaccurate data, and to withdraw consent for optional processing. Deletion requests are honoured except where the law requires us to keep the record.
+
+6. Contact and grievances
+Write to the Data Protection Officer through the "Privacy request" form in the mobile app or at any branch. We respond within 30 days.
+
+7. Security
+Data is encrypted in transit and at rest. Staff access customer data only on a need-to-know basis and all access is logged.
